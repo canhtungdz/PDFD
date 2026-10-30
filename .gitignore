@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Generated datasets and benchmark output
+/datasets/*
+!/datasets/.gitkeep
+!/datasets/README.md
+/results/*
+!/results/.gitkeep
+!/results/README.md
+
+# Python and operating system caches
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
