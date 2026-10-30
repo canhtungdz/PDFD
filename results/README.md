@@ -15,7 +15,7 @@ vào tên JSON để tránh ghi đè kết quả. Ví dụ:
 
 ```text
 results/multi_stage/
-└── d1/
+└── d1_small/
     ├── threads_1_run_01.json
     ├── threads_4_run_01.json
     ├── threads_4_run_02.json
@@ -32,5 +32,7 @@ Chỉ thêm kết quả cần báo cáo một cách có chủ đích sau khi ki�
 
 Tuân thủ Contract v1.0 và quy trình benchmark tại mục 3 và 6 của README gốc.
 Đặt kết quả bên ngoài dataset đầu vào để không làm thay đổi dữ liệu được quét.
-Chưa có số đo thực nghiệm.
+Đã có số đo thử của multi_stage; xem [báo cáo](../methods/multi_stage/benchmark_report.md).
+Cả bốn phương pháp dùng cùng input trong datasets/common/<dataset>/, rồi ghi
+kết quả vào thư mục phương pháp tương ứng bên trên.
 

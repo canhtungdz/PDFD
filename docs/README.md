@@ -4,15 +4,20 @@ README gốc là đặc tả Contract v1.0. Khung repo đã có:
 
 - Bốn thư mục phương pháp với CMake riêng và src/main.cpp.
 - CMake gốc để build cả bốn executable.
-- Ba script Python khởi tạo cho dataset, correctness và benchmark.
+- Script sinh/kiểm tra dataset chung; hai script khởi tạo cho correctness và benchmark chung.
 - Thư mục datasets và results với quy tắc bỏ qua dữ liệu sinh ra trong Git.
 
 ## Trạng thái hiện tại
 
-Các main.cpp chỉ hỗ trợ --help; lời gọi khác báo chưa triển khai trên stderr
-và trả exit code 1. Chúng chưa quét dữ liệu, chưa phát hiện file trùng và chưa
-ghi JSON. Các script Python chỉ hỗ trợ --help; lời gọi khác báo chưa triển khai
-và trả exit code 2. Không sử dụng khung này để đo hiệu năng thuật toán.
+`multi_stage` đã triển khai phát hiện file trùng, OpenMP, CLI/JSON và có bộ
+kiểm thử/công cụ thực nghiệm riêng. Xem [hướng dẫn multi_stage](../methods/multi_stage/note.md).
+
+Ba phương pháp còn lại chỉ hỗ trợ --help; lời gọi khác báo chưa triển khai
+trên stderr và trả exit code 1. `tools/generate_dataset.py` đã hoàn chỉnh,
+sinh và kiểm tra bộ dữ liệu dùng chung tại `datasets/common/`. Xem
+[hướng dẫn dataset](../datasets/README.md). Hai script tools/test_correctness.py
+và tools/benchmark.py vẫn là khung. Benchmark riêng của multi_stage nằm trong
+methods/multi_stage/tools/experiment.py và dùng chức năng dataset chung.
 
 ## Build
 

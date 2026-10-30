@@ -93,6 +93,8 @@ Quét file → Nhóm theo kích thước
 
 **Đầu ra cần có:** bản 1 luồng, bản OpenMP, số file còn lại và thời gian ở từng giai đoạn.
 
+**Triển khai hiện tại:** `methods/multi_stage/` đã có CLI/JSON Contract v1.0, OpenMP, kiểm thử correctness và công cụ benchmark riêng; sử dụng bộ dataset chung của nhóm. Xem [hướng dẫn chạy](methods/multi_stage/note.md), [thiết kế](methods/multi_stage/design.md) và [số đo thử](methods/multi_stage/benchmark_report.md).
+
 ### 2.4. Tuấn — Parallel Chunk-Based Hashing
 
 **Ý tưởng:** Thay vì chỉ song song hóa theo file, chia **một file lớn** thành các chunk cố định (đề xuất 1 MiB), tính hash của các chunk đồng thời, rồi tạo fingerprint của cả file theo một quy tắc xác định.
@@ -160,10 +162,10 @@ Mỗi chương trình cần nhận **cùng 3 tham số bắt buộc**:
 Ví dụ tên executable **sẽ được tạo sau khi triển khai**:
 
 ```bash
-./dedup_byte  --input ./datasets/d1 --threads 4 --output ./results/byte_compare/d1/threads_4_run_01.json
-./dedup_full  --input ./datasets/d1 --threads 4 --output ./results/full_hash/d1/threads_4_run_01.json
-./dedup_multi --input ./datasets/d1 --threads 4 --output ./results/multi_stage/d1/threads_4_run_01.json
-./dedup_chunk --input ./datasets/d1 --threads 4 --output ./results/chunk_based/d1/threads_4_run_01.json
+./dedup_byte  --input ./datasets/common/d1_small --threads 4 --output ./results/byte_compare/d1_small/threads_4_run_01.json
+./dedup_full  --input ./datasets/common/d1_small --threads 4 --output ./results/full_hash/d1_small/threads_4_run_01.json
+./dedup_multi --input ./datasets/common/d1_small --threads 4 --output ./results/multi_stage/d1_small/threads_4_run_01.json
+./dedup_chunk --input ./datasets/common/d1_small --threads 4 --output ./results/chunk_based/d1_small/threads_4_run_01.json
 ```
 
 - Exit code `0`: chạy thành công và xử lý đầy đủ file thuộc phạm vi.
@@ -248,10 +250,12 @@ parallel-duplicate-detection/
 │       └── src/
 │
 ├── tools/
-│   ├── generate_dataset.py         # Dự kiến: sinh dữ liệu có seed cố định
+│   ├── generate_dataset.py         # Sinh và kiểm tra dataset chung có seed cố định
 │   ├── test_correctness.py         # Dự kiến: kiểm thử JSON và ground truth
 │   └── benchmark.py                # Dự kiến: đo thời gian, xuất CSV
 ├── datasets/                       # Không commit dataset dung lượng lớn
+│   └── common/                     # D1–D8 dùng chung cho cả bốn phương pháp
+│       └── manifest.json           # Ground truth và thông số, ngoài từng input
 ├── results/                        # JSON/CSV/biểu đồ benchmark
 │   ├── README.md                   # Quy ước lưu kết quả
 │   ├── byte_compare/               # Trí
@@ -276,6 +280,20 @@ Không bắt buộc hợp nhất 4 thuật toán thành một hàm hoặc một 
 ## 5. Dataset kiểm thử chung
 
 Mỗi dataset phải có **ground truth**: tập nhóm file trùng chuẩn để test runner so sánh với đầu ra của từng chương trình. Nên sinh dữ liệu có `seed` cố định; không dùng timestamp hay dữ liệu ngẫu nhiên không thể tái lập.
+
+Cả bốn phương pháp dùng **cùng bộ dữ liệu** tại `datasets/common/`, sinh bằng Python >= 3.9:
+
+```bash
+# Chỉ sinh một lần vào thư mục chưa tồn tại
+python3 tools/generate_dataset.py --root datasets/common --seed 20261030
+
+# Với bộ dữ liệu đã có, kiểm tra lại mà không thay đổi nội dung
+python3 tools/generate_dataset.py --root datasets/common --verify
+```
+
+Script tạo 11 dataset bao phủ D1–D8; D4 có bốn thư mục cho các tỷ lệ 0%, 20%, 50%, 80%. Mặc định D1 có 1.000 file × 4 KiB, D2 có 8 file × 8 MiB; dùng `--small-files` và `--large-mib` để điều chỉnh quy mô. `manifest.json` lưu seed, thông số, danh sách file/checksum và các nhóm trùng chuẩn, không phụ thuộc phương pháp.
+
+Mỗi lần chạy, truyền **một thư mục con** như `--input datasets/common/d1_small`; manifest nằm ngoài thư mục được quét. Giữ nguyên dataset khi đo; mỗi thành viên lưu output trong `results/<phương_pháp>/`. Xem [hướng dẫn dataset chung](datasets/README.md).
 
 | Mã | Dataset | Mục đích |
 |---|---|---|
