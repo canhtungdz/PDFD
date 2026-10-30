@@ -1,8 +1,34 @@
 # Kết quả thực nghiệm
 
-Lưu JSON của từng lần chạy, CSV tổng hợp và biểu đồ benchmark trong thư mục này.
-Các kết quả sinh ra được bỏ qua bởi Git; chỉ thêm kết quả cần báo cáo một cách
-có chủ đích sau khi kiểm tra tính đúng đắn.
+Mỗi thành viên quản lý JSON của từng lần chạy, CSV tổng hợp và biểu đồ benchmark
+trong thư mục phương pháp của mình:
+
+| Thành viên | Thư mục kết quả |
+|---|---|
+| Trí | `byte_compare/` |
+| Tường | `full_hash/` |
+| Tùng | `multi_stage/` |
+| Tuấn | `chunk_based/` |
+
+Trong mỗi phương pháp, nên chia tiếp theo dataset và ghi số luồng, lần chạy
+vào tên JSON để tránh ghi đè kết quả. Ví dụ:
+
+```text
+results/multi_stage/
+└── d1/
+    ├── threads_1_run_01.json
+    ├── threads_4_run_01.json
+    ├── threads_4_run_02.json
+    └── benchmark.csv
+```
+
+Truyền đường dẫn cụ thể qua `--output`; chương trình không tự động chọn
+thư mục theo thành viên. Các thư mục dataset con được tạo khi triển khai
+chức năng ghi output hoặc do người chạy tạo trước.
+
+Các kết quả sinh ra được bỏ qua bởi Git; `.gitkeep` giữ lại cấu trúc thư mục.
+Chỉ thêm kết quả cần báo cáo một cách có chủ đích sau khi kiểm tra tính đúng đắn
+(dùng `git add -f <đường_dẫn>` cho file đang bị bỏ qua).
 
 Tuân thủ Contract v1.0 và quy trình benchmark tại mục 3 và 6 của README gốc.
 Đặt kết quả bên ngoài dataset đầu vào để không làm thay đổi dữ liệu được quét.

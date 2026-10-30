@@ -10,9 +10,11 @@ compile_commands.json
 /datasets/*
 !/datasets/.gitkeep
 !/datasets/README.md
-/results/*
+/results/**
+!/results/**/
 !/results/.gitkeep
 !/results/README.md
+!/results/**/.gitkeep
 
 # Python and operating system caches
 __pycache__/

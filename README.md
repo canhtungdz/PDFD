@@ -160,10 +160,10 @@ Mỗi chương trình cần nhận **cùng 3 tham số bắt buộc**:
 Ví dụ tên executable **sẽ được tạo sau khi triển khai**:
 
 ```bash
-./dedup_byte  --input ./datasets/d1 --threads 4 --output ./results/byte.json
-./dedup_full  --input ./datasets/d1 --threads 4 --output ./results/full.json
-./dedup_multi --input ./datasets/d1 --threads 4 --output ./results/multi.json
-./dedup_chunk --input ./datasets/d1 --threads 4 --output ./results/chunk.json
+./dedup_byte  --input ./datasets/d1 --threads 4 --output ./results/byte_compare/d1/threads_4_run_01.json
+./dedup_full  --input ./datasets/d1 --threads 4 --output ./results/full_hash/d1/threads_4_run_01.json
+./dedup_multi --input ./datasets/d1 --threads 4 --output ./results/multi_stage/d1/threads_4_run_01.json
+./dedup_chunk --input ./datasets/d1 --threads 4 --output ./results/chunk_based/d1/threads_4_run_01.json
 ```
 
 - Exit code `0`: chạy thành công và xử lý đầy đủ file thuộc phạm vi.
@@ -253,12 +253,19 @@ parallel-duplicate-detection/
 │   └── benchmark.py                # Dự kiến: đo thời gian, xuất CSV
 ├── datasets/                       # Không commit dataset dung lượng lớn
 ├── results/                        # JSON/CSV/biểu đồ benchmark
+│   ├── README.md                   # Quy ước lưu kết quả
+│   ├── byte_compare/               # Trí
+│   ├── full_hash/                  # Tường
+│   ├── multi_stage/                # Tùng
+│   └── chunk_based/                # Tuấn
 └── docs/                           # Thiết kế, báo cáo, thuyết trình
 ```
 
 > Đây là **cấu trúc mục tiêu**, không phải lời khẳng định tất cả thư mục/file đã được tạo. Các script chung và CMake gốc sẽ được bổ sung trong quá trình triển khai.
 
-**Quy tắc làm việc Git:** Mỗi người chỉ sửa `methods/<phương_pháp_của_mình>/`, làm việc trên nhánh riêng hoặc qua pull request. Thay đổi contract phải được cả nhóm chấp thuận trước, tránh một thành viên tự ý sửa định dạng kết quả khiến benchmark của người khác hỏng.
+Mỗi thành viên quản lý JSON, CSV và biểu đồ trong `results/<phương_pháp_của_mình>/`. Đường dẫn ghi kết quả được truyền qua `--output`, không tự động chọn theo tên thành viên. Xem quy ước chi tiết tại [results/README.md](results/README.md).
+
+**Quy tắc làm việc Git:** Mỗi người quản lý mã nguồn trong `methods/<phương_pháp_của_mình>/` và kết quả trong `results/<phương_pháp_của_mình>/`, làm việc trên nhánh riêng hoặc qua pull request. Thay đổi contract phải được cả nhóm chấp thuận trước, tránh một thành viên tự ý sửa định dạng kết quả khiến benchmark của người khác hỏng.
 
 ### Hợp đồng tích hợp
 
@@ -428,17 +435,12 @@ Một phương pháp chỉ được coi là hoàn thành khi: **(1)** build đư
 
 ## 9. Tài liệu tham khảo
 
-Các công cụ sau giúp nghiên cứu phương pháp thực tế. **Không có nghĩa** chúng đều triển khai OpenMP hay có đúng cùng pipeline như đồ án:
-
-- **OpenMP Specifications:** https://www.openmp.org/specifications/ — `parallel for`, scheduling, tasks, synchronization.
-- **GCC OpenMP:** https://gcc.gnu.org/onlinedocs/gcc/OpenMP.html — hỗ trợ biên dịch.
-- **OpenSSL EVP digest:** https://docs.openssl.org/3.5/man3/EVP_DigestInit/ — SHA-256 dạng streaming.
-- **jdupes:** https://github.com/jbruchon/jdupes — duplicate detection dùng nhiều bước và xác minh byte.
-- **rmlint:** https://github.com/sahib/rmlint — hash và so sánh paranoid byte-by-byte.
-- **fclones:** https://github.com/pkolaczk/fclones — phát hiện file trùng song song và tối ưu I/O.
-- **Czkawka:** https://github.com/qarmin/czkawka — prehash, full hash, cache.
-- **rdfind:** https://github.com/pauldreik/rdfind — lọc ứng viên qua nhiều giai đoạn.
-- **BLAKE3:** https://github.com/BLAKE3-team/BLAKE3 — tài liệu tham khảo về hash kiểu cây và song song hóa trong một file; **không đồng nhất** với phương pháp chunk fingerprint tự thiết kế của nhóm.
+1. Val Henson (2003). [An Analysis of Compare-by-hash](https://www.usenix.org/conference/hotos-ix/analysis-compare-hash). *9th Workshop on Hot Topics in Operating Systems (HotOS IX)*, USENIX.
+2. Calicrates Policroniades và Ian Pratt (2004). [Alternatives for Detecting Redundancy in Storage Systems Data](https://www.usenix.org/conference/2004-usenix-annual-technical-conference/alternatives-detecting-redundancy-storage-systems). *USENIX Annual Technical Conference (USENIX ATC 04)*.
+3. J. Black (2006). [Compare-by-Hash: A Reasoned Analysis](https://www.usenix.org/conference/2006-usenix-annual-technical-conference/compare-hash-reasoned-analysis). *USENIX Annual Technical Conference (USENIX ATC 06)*.
+4. Paul Dreik. [Rdfind — Algorithm](https://github.com/pauldreik/rdfind/blob/main/README.md#algorithm). Tài liệu mô tả thuật toán.
+5. National Institute of Standards and Technology (2015). [Secure Hash Standard (SHS) — FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final).
+6. OpenMP Architecture Review Board (2021). [OpenMP Application Programming Interface, Version 5.2](https://www.openmp.org/spec-html/5.2/openmp.html).
 
 ---
 
