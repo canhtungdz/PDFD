@@ -1,11 +1,37 @@
 cmake_minimum_required(VERSION 3.16)
 project(dedup_chunk LANGUAGES CXX)
 
+if(NOT UNIX)
+    message(FATAL_ERROR "chunk_based uses POSIX pread; on Windows build inside WSL (see README.md)")
+endif()
 find_package(OpenMP REQUIRED COMPONENTS CXX)
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
-
+add_library(chunk_core
+    src/cli.cpp src/scanner.cpp src/file_io.cpp src/chunk_hash.cpp
+    src/fingerprint.cpp src/verify.cpp src/pipeline.cpp src/output.cpp)
+target_include_directories(chunk_core PUBLIC src)
+target_compile_features(chunk_core PUBLIC cxx_std_17)
+target_compile_definitions(chunk_core PUBLIC _FILE_OFFSET_BITS=64)
+set_target_properties(chunk_core PROPERTIES CXX_EXTENSIONS OFF)
+target_link_libraries(chunk_core PUBLIC OpenMP::OpenMP_CXX OpenSSL::Crypto)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(chunk_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 add_executable(dedup_chunk src/main.cpp)
-target_compile_features(dedup_chunk PRIVATE cxx_std_17)
 set_target_properties(dedup_chunk PROPERTIES CXX_EXTENSIONS OFF)
-target_link_libraries(dedup_chunk PRIVATE OpenMP::OpenMP_CXX OpenSSL::Crypto)
+target_link_libraries(dedup_chunk PRIVATE chunk_core)
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(chunk_core_test tests/core_test.cpp)
+    target_link_libraries(chunk_core_test PRIVATE chunk_core)
+    add_test(NAME chunk_core COMMAND chunk_core_test)
+    add_executable(chunk_fingerprint_probe tests/fingerprint_probe.cpp)
+    target_link_libraries(chunk_fingerprint_probe PRIVATE chunk_core)
+    find_package(Python3 3.9 COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME chunk_contract COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_correctness.py"
+            --exe $<TARGET_FILE:dedup_chunk> --probe $<TARGET_FILE:chunk_fingerprint_probe>)
+    endif()
+endif()
 
