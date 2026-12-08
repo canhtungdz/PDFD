@@ -1,0 +1,178 @@
+{
+  "seed": 20261038,
+  "files": [
+    {
+      "file": "middle_00.bin",
+      "size": 196608,
+      "sha256": "9dabca427fae3d4895be0e048338e204e7ee7405417bd1ca2abeda1c3b01e6d5"
+    },
+    {
+      "file": "copies/middle_00.bin",
+      "size": 196608,
+      "sha256": "9dabca427fae3d4895be0e048338e204e7ee7405417bd1ca2abeda1c3b01e6d5"
+    },
+    {
+      "file": "middle_01.bin",
+      "size": 196608,
+      "sha256": "328670e620cb8befcb31105d115a44e28e9d4137a86bce50a7e8b6d5a9f31fe1"
+    },
+    {
+      "file": "copies/middle_01.bin",
+      "size": 196608,
+      "sha256": "328670e620cb8befcb31105d115a44e28e9d4137a86bce50a7e8b6d5a9f31fe1"
+    },
+    {
+      "file": "middle_02.bin",
+      "size": 196608,
+      "sha256": "f8ab8d462ed42a150c096ebf12a15f720e5e12129163960f0811bcd1ea0579a8"
+    },
+    {
+      "file": "copies/middle_02.bin",
+      "size": 196608,
+      "sha256": "f8ab8d462ed42a150c096ebf12a15f720e5e12129163960f0811bcd1ea0579a8"
+    },
+    {
+      "file": "middle_03.bin",
+      "size": 196608,
+      "sha256": "0fc21640c96915865e8511e324105af875825b72c1d8afcb02c60b195fbd0156"
+    },
+    {
+      "file": "copies/middle_03.bin",
+      "size": 196608,
+      "sha256": "0fc21640c96915865e8511e324105af875825b72c1d8afcb02c60b195fbd0156"
+    },
+    {
+      "file": "middle_04.bin",
+      "size": 196608,
+      "sha256": "884d4c28c618fee2430e155e546c48c2dbfd0e7478cef4232721a164bfb97a48"
+    },
+    {
+      "file": "middle_05.bin",
+      "size": 196608,
+      "sha256": "4a39c6c419ee5e484a3d39c684a686977ecaba46e65b9823108cad8438c1177b"
+    },
+    {
+      "file": "middle_06.bin",
+      "size": 196608,
+      "sha256": "dde52afc4ea7f970291911b45efc5fb5d08fb8640a2260d0ea1905d8f213a3cd"
+    },
+    {
+      "file": "middle_07.bin",
+      "size": 196608,
+      "sha256": "b786012f59068403793c613b4f2257d727e1b1a951dcea34cfd23079384a874c"
+    },
+    {
+      "file": "middle_08.bin",
+      "size": 196608,
+      "sha256": "4347706c8f4580dc3efc8c41b9ecefc2d78eba529691ac023da22c96d5fc78c4"
+    },
+    {
+      "file": "middle_09.bin",
+      "size": 196608,
+      "sha256": "f7d760af4eb7d55030fb66d1b32c25973ed3d92d8c95be77082e22d1c1fe9439"
+    },
+    {
+      "file": "middle_10.bin",
+      "size": 196608,
+      "sha256": "b73d439350c8d89aed36deb06074b565a4f337421e53a4aa9f572b14411b6178"
+    },
+    {
+      "file": "middle_11.bin",
+      "size": 196608,
+      "sha256": "974022be0f03572cf826e123b546cb7a7f2287024a7536c2aeb70cbb2b2c06bb"
+    },
+    {
+      "file": "middle_12.bin",
+      "size": 196608,
+      "sha256": "4513e2e6f6e603456f1a910a121ef818ff678c77e15bc6f75cd423edce622f41"
+    },
+    {
+      "file": "middle_13.bin",
+      "size": 196608,
+      "sha256": "c2da02dd3ac94d6db3b336361bab6b3662b5a7c478e533d445652427ec2106c4"
+    },
+    {
+      "file": "middle_14.bin",
+      "size": 196608,
+      "sha256": "43da593c2f2a223cb2d16080457b20fbcd484836561fce06f61ee760966ea964"
+    },
+    {
+      "file": "middle_15.bin",
+      "size": 196608,
+      "sha256": "26d7be36cc1e99e8305be87466c582082a211ce98c9c3013b8413c81a4eec44c"
+    },
+    {
+      "file": "middle_16.bin",
+      "size": 196608,
+      "sha256": "d6e84c825e344617b4400aada84bd056aebea47ef0b62312e4626eb29c899311"
+    },
+    {
+      "file": "middle_17.bin",
+      "size": 196608,
+      "sha256": "3b67c01f120850071f10fcec94563f1357b5fd7c0d553f3d761643237feaeeb3"
+    },
+    {
+      "file": "middle_18.bin",
+      "size": 196608,
+      "sha256": "198041c172c23750929f97902829bcf7a39662b9c1178ea1bc45e107219b5073"
+    },
+    {
+      "file": "middle_19.bin",
+      "size": 196608,
+      "sha256": "d9bcc6f3b064374f7b9b58e7e69f2e4fd832ea353696c157f4dc2aae0e9e91a1"
+    },
+    {
+      "file": "middle_20.bin",
+      "size": 196608,
+      "sha256": "1ddc91b51f23f86ae81cd3c2e8d3bfa231e1e3365d03094fcba6da28ff576fa8"
+    },
+    {
+      "file": "middle_21.bin",
+      "size": 196608,
+      "sha256": "8489180b14e71b80d7ae47e673160905c4096a1e9565de6d98efca99a42e6ede"
+    },
+    {
+      "file": "middle_22.bin",
+      "size": 196608,
+      "sha256": "33f4f66b0ff745fe25aac0f2ab0f77439539e1da4f1a7f6849fa315977ed477f"
+    },
+    {
+      "file": "middle_23.bin",
+      "size": 196608,
+      "sha256": "167f8777773bdb6f5dafc3dc1e9266115c8efb6a54b0c99403fa83d42e44d4ed"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "size_bytes": 196608,
+      "files": [
+        "copies/middle_00.bin",
+        "middle_00.bin"
+      ]
+    },
+    {
+      "size_bytes": 196608,
+      "files": [
+        "copies/middle_01.bin",
+        "middle_01.bin"
+      ]
+    },
+    {
+      "size_bytes": 196608,
+      "files": [
+        "copies/middle_02.bin",
+        "middle_02.bin"
+      ]
+    },
+    {
+      "size_bytes": 196608,
+      "files": [
+        "copies/middle_03.bin",
+        "middle_03.bin"
+      ]
+    }
+  ],
+  "file_count": 28,
+  "total_bytes": 5505024,
+  "redundant_copy_fraction": 0.14285714285714285
+}

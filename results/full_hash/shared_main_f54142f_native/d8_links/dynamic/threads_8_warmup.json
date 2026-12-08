@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "method": "full_hash",
+  "threads": 8,
+  "duplicate_groups": [
+    {"size_bytes": 65536, "files": ["copy.bin", "hardlink.bin", "original.bin"]}
+  ],
+  "errors": [],
+  "metrics": {
+    "schedule": "dynamic",
+    "threads_actual": 8,
+    "buffer_size_bytes": 262144,
+    "files_scanned": 3,
+    "files_hashed": 3,
+    "hash_bytes_read": 196608,
+    "verify_bytes_read": 262144,
+    "byte_comparisons": 2,
+    "scan_ms": 0.066722,
+    "hash_ms": 3.89274,
+    "verify_ms": 0.383605,
+    "stability_ms": 0.04242,
+    "detect_ms": 4.42609
+  }
+}

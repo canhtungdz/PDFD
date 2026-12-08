@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "method": "full_hash",
+  "threads": 2,
+  "duplicate_groups": [
+    {"size_bytes": 15, "files": [".hidden", "quote\"and\u000anewline.bin", "tiếng Việt/ảnh.bin"]},
+    {"size_bytes": 1, "files": ["byte_a", "byte_b"]},
+    {"size_bytes": 0, "files": ["empty_a", "nested/empty_b"]}
+  ],
+  "errors": [],
+  "metrics": {
+    "schedule": "dynamic",
+    "threads_actual": 2,
+    "buffer_size_bytes": 262144,
+    "files_scanned": 8,
+    "files_hashed": 7,
+    "hash_bytes_read": 47,
+    "verify_bytes_read": 62,
+    "byte_comparisons": 4,
+    "scan_ms": 0.094692,
+    "hash_ms": 1.99253,
+    "verify_ms": 0.462388,
+    "stability_ms": 0.273531,
+    "detect_ms": 2.85567
+  }
+}

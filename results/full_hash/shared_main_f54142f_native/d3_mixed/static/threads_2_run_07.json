@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "method": "full_hash",
+  "threads": 2,
+  "duplicate_groups": [
+    {"size_bytes": 0, "files": ["000.bin", "006.bin", "012.bin", "018.bin", "024.bin", "030.bin", "036.bin", "042.bin", "copy/000.bin", "copy/006.bin", "copy/012.bin", "copy/018.bin", "copy/024.bin", "copy/030.bin", "copy/036.bin", "copy/042.bin"]},
+    {"size_bytes": 65536, "files": ["003.bin", "copy/003.bin"]},
+    {"size_bytes": 65536, "files": ["009.bin", "copy/009.bin"]},
+    {"size_bytes": 65536, "files": ["015.bin", "copy/015.bin"]},
+    {"size_bytes": 65536, "files": ["021.bin", "copy/021.bin"]},
+    {"size_bytes": 65536, "files": ["027.bin", "copy/027.bin"]},
+    {"size_bytes": 65536, "files": ["033.bin", "copy/033.bin"]},
+    {"size_bytes": 65536, "files": ["039.bin", "copy/039.bin"]},
+    {"size_bytes": 65536, "files": ["045.bin", "copy/045.bin"]}
+  ],
+  "errors": [],
+  "metrics": {
+    "schedule": "static",
+    "threads_actual": 2,
+    "buffer_size_bytes": 262144,
+    "files_scanned": 64,
+    "files_hashed": 64,
+    "hash_bytes_read": 10518544,
+    "verify_bytes_read": 1048576,
+    "byte_comparisons": 23,
+    "scan_ms": 0.391069,
+    "hash_ms": 9.15441,
+    "verify_ms": 3.68277,
+    "stability_ms": 0.449217,
+    "detect_ms": 13.7147
+  }
+}

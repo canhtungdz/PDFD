@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "method": "full_hash",
+  "threads": 1,
+  "duplicate_groups": [
+  ],
+  "errors": [],
+  "metrics": {
+    "schedule": "static",
+    "threads_actual": 1,
+    "buffer_size_bytes": 262144,
+    "files_scanned": 200,
+    "files_hashed": 200,
+    "hash_bytes_read": 819200,
+    "verify_bytes_read": 0,
+    "byte_comparisons": 0,
+    "scan_ms": 1.40617,
+    "hash_ms": 3.39595,
+    "verify_ms": 0.037232,
+    "stability_ms": 1.14274,
+    "detect_ms": 6.02056
+  }
+}
