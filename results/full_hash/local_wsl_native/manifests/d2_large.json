@@ -1,0 +1,98 @@
+{
+  "seed": 20261031,
+  "files": [
+    {
+      "file": "group_0000/copy_00.bin",
+      "size": 8388608,
+      "sha256": "2dfba5eb19760e5fe3981f07782c86c30c2b1de07f7e3d3d4f70d4cfe7a66271"
+    },
+    {
+      "file": "group_0000/copy_01.bin",
+      "size": 8388608,
+      "sha256": "2dfba5eb19760e5fe3981f07782c86c30c2b1de07f7e3d3d4f70d4cfe7a66271"
+    },
+    {
+      "file": "group_0001/copy_00.bin",
+      "size": 8388608,
+      "sha256": "e005789f2ceb75ba0619a708b511f652ce846eff0e5afc9dcb471cc6f8a20654"
+    },
+    {
+      "file": "group_0001/copy_01.bin",
+      "size": 8388608,
+      "sha256": "e005789f2ceb75ba0619a708b511f652ce846eff0e5afc9dcb471cc6f8a20654"
+    },
+    {
+      "file": "group_0002/copy_00.bin",
+      "size": 8388608,
+      "sha256": "8c1c1dbfe9158a83e5aa65c3d7cb241f8bef3eeb2613ccc76dbc4fc876eaad91"
+    },
+    {
+      "file": "group_0002/copy_01.bin",
+      "size": 8388608,
+      "sha256": "8c1c1dbfe9158a83e5aa65c3d7cb241f8bef3eeb2613ccc76dbc4fc876eaad91"
+    },
+    {
+      "file": "group_0003/copy_00.bin",
+      "size": 8388608,
+      "sha256": "e1e8fd5693ac767c8dce14ac2df06783fb22cfc02eb42829d05af0653116d2bb"
+    },
+    {
+      "file": "group_0003/copy_01.bin",
+      "size": 8388608,
+      "sha256": "e1e8fd5693ac767c8dce14ac2df06783fb22cfc02eb42829d05af0653116d2bb"
+    },
+    {
+      "file": "group_0004/copy_00.bin",
+      "size": 8388608,
+      "sha256": "adf4e9c4887beeeeb21c40a0fa36ee61e61c9cfe63399ca5e6ee5dd02869875d"
+    },
+    {
+      "file": "group_0005/copy_00.bin",
+      "size": 8388608,
+      "sha256": "12494f58601c6a83ab17c4c46fe2528010040c105d33b68eff257d513d2c76a9"
+    },
+    {
+      "file": "group_0006/copy_00.bin",
+      "size": 8388608,
+      "sha256": "6fa00c45ec112ec9068eb7d3c6e72205d182ebd933df9a9dc87f722ce7b00620"
+    },
+    {
+      "file": "group_0007/copy_00.bin",
+      "size": 8388608,
+      "sha256": "16fcd39cd4e44c51a02afa8b4b18c1254a6dc0cbd6a9ca741053cbf4f2848d30"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "size_bytes": 8388608,
+      "files": [
+        "group_0000/copy_00.bin",
+        "group_0000/copy_01.bin"
+      ]
+    },
+    {
+      "size_bytes": 8388608,
+      "files": [
+        "group_0001/copy_00.bin",
+        "group_0001/copy_01.bin"
+      ]
+    },
+    {
+      "size_bytes": 8388608,
+      "files": [
+        "group_0002/copy_00.bin",
+        "group_0002/copy_01.bin"
+      ]
+    },
+    {
+      "size_bytes": 8388608,
+      "files": [
+        "group_0003/copy_00.bin",
+        "group_0003/copy_01.bin"
+      ]
+    }
+  ],
+  "file_count": 12,
+  "total_bytes": 100663296,
+  "redundant_copy_fraction": 0.3333333333333333
+}

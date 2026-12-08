@@ -1,0 +1,81 @@
+{
+  "created_utc": "2026-10-30T14:08:49.466454+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu": "Architecture:                         x86_64\nCPU op-mode(s):                       32-bit, 64-bit\nAddress sizes:                        39 bits physical, 48 bits virtual\nByte Order:                           Little Endian\nCPU(s):                               20\nOn-line CPU(s) list:                  0-19\nVendor ID:                            GenuineIntel\nModel name:                           12th Gen Intel(R) Core(TM) i7-12700H\nCPU family:                           6\nModel:                                154\nThread(s) per core:                   2\nCore(s) per socket:                   10\nSocket(s):                            1\nStepping:                             3\nBogoMIPS:                             5376.02\nFlags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize flush_l1d arch_capabilities\nVirtualization:                       VT-x\nHypervisor vendor:                    Microsoft\nVirtualization type:                  full\nL1d cache:                            480 KiB (10 instances)\nL1i cache:                            320 KiB (10 instances)\nL2 cache:                             12.5 MiB (10 instances)\nL3 cache:                             24 MiB (1 instance)\nNUMA node(s):                         1\nNUMA node0 CPU(s):                    0-19\nVulnerability Gather data sampling:   Not affected\nVulnerability Itlb multihit:          Not affected\nVulnerability L1tf:                   Not affected\nVulnerability Mds:                    Not affected\nVulnerability Meltdown:               Not affected\nVulnerability Mmio stale data:        Not affected\nVulnerability Reg file data sampling: Mitigation; Clear Register File\nVulnerability Retbleed:               Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:   Not affected\nVulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                  Not affected\nVulnerability Tsx async abort:        Not affected",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "cmake": "cmake version 3.28.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+  "cmake_cache": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+    "CMAKE_CXX_COMPILER_AR": "/usr/bin/gcc-ar-13",
+    "CMAKE_CXX_COMPILER_RANLIB": "/usr/bin/gcc-ranlib-13",
+    "CMAKE_CXX_FLAGS": "",
+    "CMAKE_CXX_FLAGS_DEBUG": "-g",
+    "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+    "OPENSSL_CRYPTO_LIBRARY": "/usr/lib/x86_64-linux-gnu/libcrypto.so",
+    "OpenMP_CXX_FLAGS": "-fopenmp",
+    "CMAKE_CXX_COMPILER-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_AR-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_RANLIB-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_DEBUG-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED": "1"
+  },
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "build": "Release; executable checked against --build-dir",
+  "dataset_root": "/tmp/pdfd-full-hash-shared-f54142f/common",
+  "dataset_filesystem": "Filesystem     Type  1K-blocks    Used Available Use% Mounted on\n/dev/sdd       ext4 1055762868 2590180 999469216   1% /",
+  "result_filesystem": "Filesystem     Type  1K-blocks    Used Available Use% Mounted on\n/dev/sdd       ext4 1055762868 2590180 999469216   1% /",
+  "storage_note": "shared-manifest-identical-to-datasets/common-copied-with-cp-a-to-ext4-for-local-WSL-measurement",
+  "dataset_manifest_sha256": "e8aca53de7070b0d31507e1c03e2c2f8ce53e4fe3b7d9399bca2d6fe6220da6f",
+  "shared_generator": {
+    "small_files": 1000,
+    "large_mib": 8
+  },
+  "seed": 20261030,
+  "datasets": [
+    "d1_small",
+    "d2_large",
+    "d3_mixed",
+    "d4_ratio_0",
+    "d4_ratio_20",
+    "d4_ratio_50",
+    "d4_ratio_80",
+    "d5_equal_size",
+    "d6_same_ends",
+    "d7_edges",
+    "d8_links"
+  ],
+  "executable": "/tmp/pdfd-full-hash-shared-f54142f/dedup_full",
+  "executable_sha256": "a2cf8e54d93201d6f624cf2f2b0a92653566906b5a2a560ea35df46313f806e6",
+  "source_sha256": {
+    "methods/full_hash/src/full_hash.cpp": "b473c987a6b5acb67b23d20656eed8b9e402abbb9afb888cda6873d6742b9121",
+    "methods/full_hash/src/main.cpp": "eca63580fc35068c9d3f42284b4a97d0f988b8af55780ba2e57be90340a06af9",
+    "methods/full_hash/include/full_hash.hpp": "db849bdda1c5d5c297808376b6836b060caee5300565dfe020e367da0d48c146",
+    "methods/full_hash/CMakeLists.txt": "4bd4aea91eb2d6817853a6981632993e2bf98e7f69d80d9570d27c1cbb5749ba",
+    "methods/full_hash/tools/experiment.py": "ec95b088fc1ac8f618ec856fdc53ba27d5086d263cd0ff2f21c078dd496a4dce",
+    "tools/generate_dataset.py": "dbec2c46cd53b7705ed2fcb802e323a6e27bf988c74e2ffe27b5ee1a2eefddbd"
+  },
+  "base_commit": "f54142fc78305e9952101e730de29e742eed2c91",
+  "cache": "one warm-up per configuration; warm-cache; no cache dropping",
+  "runs": 7,
+  "requested_threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "schedules": [
+    "static",
+    "dynamic"
+  ],
+  "timing": "perf_counter around subprocess; includes startup through completed JSON",
+  "omp_environment": {},
+  "finished_utc": "2026-10-30T14:09:02.932129+00:00",
+  "dataset_verified_after": true
+}

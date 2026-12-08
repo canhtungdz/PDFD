@@ -73,6 +73,8 @@ Quét file → Nhóm theo kích thước → SHA-256 toàn file → Nhóm hash �
 
 **Đầu ra cần có:** bản 1 luồng, bản OpenMP, thời gian hash và tổng thời gian.
 
+**Triển khai hiện tại:** `methods/full_hash/` đã có SHA-256 toàn file, xác minh byte, CLI/JSON Contract v1.0, OpenMP với `static`/`dynamic`, kiểm thử riêng và benchmark trên dataset chung. Xem [hướng dẫn chạy](methods/full_hash/README.md), [giải thích và review code](docs/full_hash.md), [báo cáo benchmark](docs/full_hash_benchmark.md) và [đối chiếu yêu cầu](docs/full_hash_requirements.md).
+
 ### 2.3. Tùng — Parallel Multi-Stage Hashing
 
 **Ý tưởng:** Chỉ đọc toàn bộ những file còn khả năng trùng sau các bước lọc rẻ hơn.
