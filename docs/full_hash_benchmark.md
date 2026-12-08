@@ -127,7 +127,10 @@ Các dataset nhỏ nhạy với tải nền; đây vẫn là số đo cục bộ
 - [Efficiency](../results/full_hash/shared_main_f54142f_native/efficiency.png)
 - [Tỷ lệ trùng](../results/full_hash/shared_main_f54142f_native/duplicate_ratio.png)
 
-Có đủ 704 JSON (616 đo + 88 warm-up) và các biểu đồ SVG.
+Có đủ 704 JSON (616 đo + 88 warm-up), được lưu nguyên bản trong
+[per_run_json.zip](../results/full_hash/shared_main_f54142f_native/per_run_json.zip)
+để PR dễ review; xem [hướng dẫn giải nén](../results/full_hash/shared_main_f54142f_native/README.md).
+Các JSON đã giải nén vẫn được giữ trên máy phát triển. Có kèm biểu đồ SVG.
 Dataset và file sinh ra mặc định bị bỏ qua bởi Git. Khi tích hợp, bộ benchmark
 chung hoàn chỉnh trong thư mục này được chọn để lưu cùng code; dataset nhị phân
 và build/dependency vẫn không được commit. Các bộ lịch sử riêng chỉ lưu bảng,

@@ -68,6 +68,8 @@ Remote có thêm nhánh origin/feat/tuan-chunk-based, commit 41376e2 ngày 13/11
   616 lượt đo, 88 cấu hình, mỗi cấu hình đủ 7 lần. Median và công thức efficiency
   khớp raw.csv. Hash nguồn/binary dùng cho bộ số đo vẫn khớp code/build đã lưu.
   Không cần đo lại benchmark vì thuật toán và runner không đổi.
+  Khi tích hợp, 704 JSON được lưu nguyên bản trong per_run_json.zip; CSV và
+  manifest vẫn là file riêng. Đã kiểm CRC và đối chiếu từng byte trong ZIP.
 
 CTest logs của lần rà soát nằm dưới build/audit_20261125_*/Testing/Temporary/LastTest.log.
 Số liệu benchmark được đo ngày 30/10/2026, không đổi nhãn thành số đo ngày rà soát.
