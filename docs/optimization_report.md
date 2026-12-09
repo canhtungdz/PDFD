@@ -1,10 +1,15 @@
 # Báo cáo cải tiến bốn phương pháp — 2026-12-09
 
+> Dùng [báo cáo thực nghiệm R1 Linux Kernel](r1_improved_benchmark.md) làm
+> nguồn số liệu chính cho báo cáo tổng kết và slide. Các bảng bên dưới
+> được giữ làm tư liệu thực nghiệm lịch sử.
+
 > Sau các phép đo trong báo cáo, CLI được bổ sung `--output -` và
 > `tools/run_terminal.py` để xem thời gian mà không lưu kết quả. Số liệu bên
 > dưới thuộc bản trước bổ sung stdout; không diễn giải là phép đo mới cho
 > chế độ terminal. Dataset đầu vào vẫn cần tồn tại sẵn.
-> Số đo mới trên R1 được ghi riêng trong [báo cáo median R1](../results/comparison/r1_linux_kernel_median.md).
+> [Báo cáo median R1](../results/comparison/r1_linux_kernel_median.md) ghi riêng
+> kết quả chế độ terminal với một lượt làm nóng và bảy lượt đo mỗi cấu hình.
 
 ## Phạm vi
 
@@ -101,6 +106,16 @@ hardlink, FIFO, output safety và thay đổi inventory.
 Hybrid có CTest riêng dùng bộ test và probe nằm trong chính thư mục phương
 pháp; không thêm phụ thuộc runtime/build vào method khác. `test_hybrid.py`
 kiểm tra ground truth đầy đủ và ba chunk size, bằng chứng ở `hybrid-correctness/`.
+
+### Kiểm chứng sau khi tích hợp main vào nhánh PR #3
+
+Commit `bd7a023` giải quyết xung đột ở README. Trên Ubuntu WSL, build
+Release đạt **9/9** CTest, correctness đạt **11/11** nhóm test với 11
+dataset trên ext4 và CTest với giới hạn OpenMP 2 đạt **9/9**. Bốn build độc
+lập đều đạt CTest, lần lượt **2/2, 2/2, 2/2, 3/3**; lượt Debug với UBSan
+đạt **9/9**. Nhật ký cục bộ nằm tại
+`results/comparison/pr3_merge_ext4_20261209/`. Lần kiểm chứng này chỉ
+kiểm tra build và tính đúng đắn.
 
 ## Thực nghiệm trước/sau và quét tham số
 
@@ -316,6 +331,25 @@ Biểu đồ mới nhất đã sinh PNG/SVG và kiểm tra hình ảnh:
 [trước/sau và hybrid trên ext4](../results/comparison/optimization_20261209/native-hybrid-charts/before_after.png),
 [quét tham số trên ext4](../results/comparison/optimization_20261209/native-hybrid-charts/parameter_sweep.png).
 Bộ biểu đồ tương ứng cho điều kiện E nằm trong `charts/` cùng thư mục thực nghiệm.
+
+## Kết quả R1 Linux Kernel
+
+Bộ R1 chứa **63.125 file thường** từ hai cây mã nguồn Linux 2.6.33 và
+2.6.33.1, tổng cộng **739.261.939 byte**. Lượt do người dùng cung cấp gồm
+16 cấu hình của bốn phương pháp chính với 1, 2, 4 và 8 luồng.
+
+- **Multi-stage** có median thấp nhất tại 8 luồng, **0,817639 giây**, nhanh
+  gấp **2,64 lần** so với chính nó ở 1 luồng.
+- **Byte Compare** có median thấp nhất ở 1, 2 và 4 luồng. Tăng từ 4 lên
+  8 luồng chỉ giảm khoảng **17 ms** trong lượt đo này.
+- **Full Hash** giảm từ **1,897081** xuống **1,016491 giây**. **Chunk-based**
+  giảm từ **1,859828** xuống **1,634443 giây**. File lớn nhất của R1 dưới
+  chunk mặc định 1 MiB nên bước băm trong từng file chỉ có một chunk để xử lý.
+
+Xem [bảng 16 median](../results/comparison/r1_linux_kernel_median.md).
+Nhãn `ok` xác nhận lệnh thành công và JSON hợp lệ. Số đo R1 này chưa đối
+chiếu các nhóm trùng với ground truth của gói và chưa có số baseline R1
+trong bảng để kết luận mức cải thiện trước/sau.
 
 ## Tự thực nghiệm
 

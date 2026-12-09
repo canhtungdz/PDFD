@@ -1,0 +1,17 @@
+{
+  "dataset": "R1_Linux_Kernel",
+  "source": "results/r1/latest.json",
+  "configurations_checked": 16,
+  "contract_version": "1.0",
+  "all_saved_results_match_ground_truth": true,
+  "comparison_scope": "last measured subprocess output for each configuration; exact duplicate_groups, including sizes and relative paths",
+  "groups_per_configuration": 31045,
+  "files_in_groups_per_configuration": 62850,
+  "ground_truth": "ground_truth/R1_Linux_Kernel.json (from R1_Linux_Kernel_Package)",
+  "ground_truth_sha256": "39db670671c8a754fd63760b6cd8b23980ded8db24107d59d6c42a92ee83ddfb",
+  "uncompressed_bytes": 108790168,
+  "uncompressed_sha256": "a60908e93c28bea9c9469cff54047465a3191755e91228d06be05147c286cfc1",
+  "archive_bytes": 6581314,
+  "archive_sha256": "ae23a1792a01b3252a4ea006d9337f5e3fad74e094d4ca7b195e017a07525bcc",
+  "archive_roundtrip_byte_identical": true
+}
