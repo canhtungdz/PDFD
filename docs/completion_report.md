@@ -1,3 +1,5 @@
+> Báo cáo này ghi số liệu của phiên bản trước cải tiến. Xem [báo cáo cải tiến](optimization_report.md) và [hướng dẫn thực nghiệm](optimization_experiments.md) cho thay đổi ngày 2026-12-09.
+
 # Báo cáo hoàn thiện bốn phương pháp PDFD
 
 Báo cáo kiểm chứng cả bốn executable theo Contract v1.0 của phiên bản trên nhánh `feat/complete-four-methods`.

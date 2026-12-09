@@ -16,6 +16,11 @@ void parallel_items(std::size_t count, int threads, int& threads_actual, Functio
     if (count > static_cast<std::size_t>(std::numeric_limits<long long>::max())) {
         throw std::runtime_error("Too many parallel work items");
     }
+    threads = static_cast<int>(std::min<std::size_t>(std::max(1, threads), count));
+    if (threads == 1) {
+        for (std::size_t index = 0; index < count; ++index) function(index);
+        return;
+    }
     std::vector<std::exception_ptr> errors(count);
     int actual = 1;
     const auto total = static_cast<long long>(count);

@@ -28,6 +28,7 @@ struct Metrics {
     double scan_ms = 0, hash_ms = 0, fingerprint_ms = 0, verify_ms = 0, validation_ms = 0;
     std::uint64_t chunks = 0, hash_bytes = 0, verify_bytes = 0;
     int threads_actual = 1;
+    int verify_threads_actual = 1;
 };
 struct Result {
     std::vector<File> files;
@@ -53,8 +54,9 @@ private:
 };
 Digest fingerprint(std::uint64_t size, std::uint64_t chunk_size, const std::vector<Digest>& hashes);
 Digest hash_file(const File& file, const Options& options, Metrics& metrics);
+std::vector<Digest> hash_files(const std::vector<File>& files, const Group& jobs, const Options& options, Metrics& metrics);
 bool equal_bytes(const File& a, const File& b, Metrics& metrics);
-std::vector<Group> verify_candidates(const std::vector<File>& files, const std::vector<Group>& candidates, Metrics& metrics);
+std::vector<Group> verify_candidates(const std::vector<File>& files, const std::vector<Group>& candidates, Metrics& metrics, int threads = 1);
 Result detect(const Options& options);
 std::string serialize(const Result& result, const Options& options);
 void write_output(const fs::path& output, const std::string& json);

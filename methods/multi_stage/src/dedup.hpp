@@ -17,6 +17,7 @@ struct Options {
     fs::path input;
     fs::path output;
     int threads = 1;
+    std::uint64_t sample_size = sample_bytes;
     bool help = false;
 };
 
@@ -49,6 +50,7 @@ struct Result {
     std::vector<Stage> stages;
     int threads_actual = 1;
     std::uint64_t comparisons = 0;
+    std::uint64_t sample_size = sample_bytes;
     std::uint64_t bytes_read = 0;
     double scan_ms = 0;
     double validation_ms = 0;

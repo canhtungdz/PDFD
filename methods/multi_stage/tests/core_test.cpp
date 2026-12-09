@@ -38,6 +38,19 @@ int main() {
             require(verified.groups == multi_stage::Groups{{0, 2}, {1, 3}}, "Fingerprint collision was not partitioned correctly");
             require(verified.bytes_read > 0 && verified.comparisons > 0, "Verification counters missing");
         }
+        for (const auto sample : {1ULL, 4ULL, 65536ULL}) {
+            multi_stage::Options options;
+            options.input = root;
+            options.output = root.parent_path() / (root.filename().string() + "-unused.json");
+            options.threads = 4;
+            options.sample_size = sample;
+            const auto detected = multi_stage::detect(options);
+            require(detected.duplicates == multi_stage::Groups{{0, 2}, {1, 3}}, "Sample-size changed duplicate groups");
+            require(detected.sample_size == sample, "Sample-size metric incorrect");
+            if (sample >= 4) {
+                require(detected.stages[2].bytes_read == 0 && detected.stages[3].bytes_read == 0, "Full-range digest was not reused");
+            }
+        }
         write(root / "a", "changed size");
         bool rejected = false;
         try { multi_stage::Reader reader(files.front()); }

@@ -7,7 +7,7 @@ int main(int argc, char** argv) {
         auto options = byte_compare::parse_options(argc, argv);
         if (options.help) {
             std::cout << "Usage: dedup_byte --input <directory> --threads <N> --output <result.json>\n"
-                      << "Method: byte_compare. Output must be outside input.\n";
+                      << "Method: byte_compare. Use --output - for stdout; file output must be outside input.\n";
             return 0;
         }
         auto result = byte_compare::detect(options);

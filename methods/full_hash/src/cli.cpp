@@ -44,6 +44,7 @@ Options parse_options(int argc, char** argv) {
     return options;
 }
 void validate_output(Options& options) {
+    if (options.output == "-") return; // Explicit stdout mode; no filesystem output.
     if (fs::is_symlink(fs::symlink_status(options.output)))
         throw std::runtime_error("Output must not be a symbolic link");
     options.output = fs::weakly_canonical(fs::absolute(options.output));

@@ -20,6 +20,12 @@ endif()
 add_executable(dedup_chunk src/main.cpp)
 set_target_properties(dedup_chunk PROPERTIES CXX_EXTENSIONS OFF)
 target_link_libraries(dedup_chunk PRIVATE chunk_core)
+add_executable(dedup_chunk_hybrid src/hybrid.cpp src/hybrid_main.cpp)
+set_target_properties(dedup_chunk_hybrid PROPERTIES CXX_EXTENSIONS OFF)
+target_link_libraries(dedup_chunk_hybrid PRIVATE chunk_core)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(dedup_chunk_hybrid PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 include(CTest)
 if(BUILD_TESTING)
     add_executable(chunk_core_test tests/core_test.cpp)
@@ -29,6 +35,9 @@ if(BUILD_TESTING)
     target_link_libraries(chunk_fingerprint_probe PRIVATE chunk_core)
     find_package(Python3 3.9 COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND)
+        add_test(NAME chunk_hybrid_contract COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_correctness.py"
+            --exe $<TARGET_FILE:dedup_chunk_hybrid> --probe $<TARGET_FILE:chunk_fingerprint_probe>)
         add_test(NAME chunk_contract COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_correctness.py"
             --exe $<TARGET_FILE:dedup_chunk> --probe $<TARGET_FILE:chunk_fingerprint_probe>)

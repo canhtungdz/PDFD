@@ -7,7 +7,7 @@ int main(int argc, char** argv) {
         auto options = full_hash::parse_options(argc, argv);
         if (options.help) {
             std::cout << "Usage: dedup_full --input <directory> --threads <N> --output <result.json>\n"
-                      << "Method: full_hash. Output must be outside input.\n";
+                      << "Method: full_hash. Use --output - for stdout; file output must be outside input.\n";
             return 0;
         }
         auto result = full_hash::detect(options);

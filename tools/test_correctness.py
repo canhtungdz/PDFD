@@ -98,6 +98,18 @@ class Contract(unittest.TestCase):
         for method in EXECUTABLES:
             validate(self.invoke(method), method, 1, [])
 
+    def test_stdout_without_result_file(self):
+        self.put("a", b"same")
+        self.put("b", b"same")
+        expected = oracle(self.root)
+        before = set(self.base.rglob("*"))
+        for method, exe in EXECUTABLES.items():
+            proc = subprocess.run([str(exe), "--input", str(self.root), "--threads", "4", "--output", "-"],
+                                  cwd=self.base, capture_output=True, text=True, timeout=120)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            validate(json.loads(proc.stdout), method, 4, expected)
+            self.assertEqual(set(self.base.rglob("*")), before)
+
     def test_links(self):
         source=self.put("a",b"links")
         self.put("b", b"links"); os.link(source,self.root/"hard")
@@ -153,6 +165,29 @@ class Contract(unittest.TestCase):
         self.put("a",b"x"*2097152); self.put("b",b"x"*2097152)
         for method in EXECUTABLES:
             validate(self.invoke(method,8,environment={**os.environ,"OMP_THREAD_LIMIT":"2"}),method,8,oracle(self.root))
+
+    def test_tuning_and_parallel_buckets(self):
+        # A large single size bucket exercises intra-bucket parallelism. Many
+        # independent classes exercise exact verification after hash grouping.
+        for i in range(96):
+            self.put(f"small/{i:03}", bytes([i % 24]) * 32768)
+        self.put("large/a", b"x" * (2 * 1048576 + 1))
+        self.put("large/b", b"x" * (2 * 1048576 + 1))
+        expected = oracle(self.root)
+        for method in EXECUTABLES:
+            for count in (1, 4, 8):
+                for limit in ("1", "2", "8"):
+                    data = self.invoke(method, count, environment={**os.environ, "OMP_THREAD_LIMIT": limit})
+                    validate(data, method, count, expected)
+                    actual = data.get("threads_actual", data.get("metrics", {}).get("threads_actual_max", 1))
+                    self.assertLessEqual(actual, min(count, int(limit)))
+        if "multi_stage" in EXECUTABLES:
+            for size in (1, 4096, 16384, 65536, 4194304):
+                data = self.invoke("multi_stage", 4, extra=("--sample-size", str(size)))
+                validate(data, "multi_stage", 4, expected)
+                self.assertEqual(data["metrics"]["sample_size_bytes"], size)
+            for value in ("0", "-1", "x", "18446744073709551616"):
+                self.invoke("multi_stage", extra=("--sample-size", value), ok=False)
 
     def test_common_ground_truth(self):
         if COMMON is None: self.skipTest("pass --common for shared manifest")

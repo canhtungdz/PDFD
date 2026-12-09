@@ -1,3 +1,4 @@
+#include <iostream>
 #include "dedup.hpp"
 
 #include <cerrno>
@@ -40,7 +41,7 @@ std::string serialize_result(const Result& result, int threads) {
         json << "]}";
     }
     json << "\n  ],\n  \"errors\": [],\n  \"metrics\": {\n    \"files_scanned\": " << result.files.size()
-         << ",\n    \"sample_size_bytes\": " << sample_bytes << ",\n    \"bytes_read\": " << result.bytes_read
+         << ",\n    \"sample_size_bytes\": " << result.sample_size << ",\n    \"bytes_read\": " << result.bytes_read
          << ",\n    \"byte_comparisons\": " << result.comparisons << ",\n    \"scan_ms\": " << result.scan_ms
          << ",\n    \"validation_ms\": " << result.validation_ms << ",\n    \"processing_ms\": " << result.processing_ms
          << ",\n    \"stages\": [\n";
@@ -56,6 +57,12 @@ std::string serialize_result(const Result& result, int threads) {
 }
 
 void write_atomic(const fs::path& output, const std::string& contents) {
+    if (output == "-") {
+        std::cout << contents;
+        std::cout.flush();
+        if (!std::cout) throw std::runtime_error("Cannot write JSON to stdout");
+        return;
+    }
     fs::create_directories(output.parent_path());
     std::string pattern = (output.parent_path() / ".dedup_multi.XXXXXX").string();
     std::vector<char> name(pattern.begin(), pattern.end());

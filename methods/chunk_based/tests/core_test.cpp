@@ -29,6 +29,26 @@ int main() {
         chunk::Metrics metrics;
         auto groups = chunk::verify_candidates(files, {{0, 1, 2, 3, 4}}, metrics);
         require(groups == std::vector<chunk::Group>{{0, 2}, {1, 3}}, "Collision partition failed");
+        chunk::fs::path parallel_root = root / "parallel";
+        chunk::fs::create_directory(parallel_root);
+        for (int i = 0; i < 96; ++i) {
+            std::string content(32768, static_cast<char>(i % 12));
+            std::ofstream(parallel_root / std::to_string(i), std::ios::binary) << content;
+        }
+        auto parallel_files = chunk::scan(parallel_root);
+        chunk::Group all(parallel_files.size());
+        std::iota(all.begin(), all.end(), 0);
+        chunk::Metrics serial_metrics, parallel_metrics;
+        const auto expected = chunk::verify_candidates(parallel_files, {all}, serial_metrics);
+        std::vector<chunk::Group> independent;
+        for (std::size_t i = 0; i < all.size(); i += 4)
+            independent.push_back({all[i], all[i+1], all[i+2], all[i+3]});
+        chunk::Metrics reference_metrics;
+        const auto reference = chunk::verify_candidates(parallel_files, independent, reference_metrics);
+        require(chunk::verify_candidates(parallel_files, independent, parallel_metrics, 4) == reference, "Parallel verification partition failed");
+        require(parallel_metrics.verify_bytes == reference_metrics.verify_bytes, "Parallel byte counters differ");
+        std::ofstream(parallel_files.front().path, std::ios::trunc) << "changed";
+        must_fail([&] { chunk::verify_candidates(parallel_files, independent, parallel_metrics, 4); });
         chunk::Reader reader(files[0]);
         unsigned char buffer[16];
         must_fail([&] { reader.read(buffer, sizeof(buffer), 0); }); // EOF is an error.

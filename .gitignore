@@ -10,11 +10,16 @@ compile_commands.json
 /datasets/*
 !/datasets/.gitkeep
 !/datasets/README.md
+/R1_Linux_Kernel_Package/
 /results/**
 !/results/**/
 !/results/.gitkeep
 !/results/README.md
 !/results/**/.gitkeep
+
+# Exported reference checkouts may contain their own negated ignore rules.
+# Ignore the directory itself so nested README/.gitkeep files stay generated.
+/results/**/baseline-source/
 
 # Python and operating system caches
 __pycache__/

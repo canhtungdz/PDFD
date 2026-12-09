@@ -491,4 +491,12 @@ Chạy trong Linux/Ubuntu WSL. Các script correctness/benchmark chung nhận
 `--exe METHOD=/absolute/path/to/executable` lặp lại cho từng phương pháp;
 không phụ thuộc cấu trúc nội bộ của executable. Output validation phải mới.
 
-Kiểm chứng sau khi ghép các nhánh và lựa chọn bản full hashing: xem [merge validation](docs/merge_validation.md). Số đo trong báo cáo four-methods thuộc môi trường Linux/WSL đã ghi, không phải số đo mới trên máy hiện tại.
+Xem [kiểm chứng tích hợp trước cải tiến](docs/merge_validation.md) để biết
+cách các nhánh ban đầu được ghép và phiên bản full hashing được chọn.
+
+## 12. Cải tiến và so sánh trước/sau
+
+Xem [hướng dẫn tự thực nghiệm](docs/optimization_experiments.md) để build bản
+mốc mà không đổi nhánh, kiểm thử, đo xen kẽ trước/sau và quét kích thước chunk/
+vùng mẫu. [Báo cáo cải tiến](docs/optimization_report.md) ghi kết quả đo thực tế.
+Các kết quả trong báo cáo hoàn thiện trước đó thuộc phiên bản trước cải tiến.

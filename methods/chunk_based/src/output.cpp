@@ -1,3 +1,4 @@
+#include <iostream>
 #include "chunk.hpp"
 #include <cerrno>
 #include <cstdio>
@@ -64,6 +65,7 @@ std::string serialize(const Result& result, const Options& options) {
     out << "\n  ],\n  \"errors\": [],\n  \"metrics\": {"
         << "\"files\": " << result.files.size() << ", \"chunk_size\": " << options.chunk_size
         << ", \"threads_actual_max\": " << m.threads_actual << ", \"chunks\": " << m.chunks
+        << ", \"verify_threads_actual\": " << m.verify_threads_actual
         << ", \"hash_bytes\": " << m.hash_bytes << ", \"verify_bytes\": " << m.verify_bytes
         << ", \"logical_bytes_read\": " << m.hash_bytes + m.verify_bytes
         << ", \"scan_ms\": " << m.scan_ms << ", \"hash_ms\": " << m.hash_ms
@@ -75,6 +77,12 @@ std::string serialize(const Result& result, const Options& options) {
     return out.str();
 }
 void write_output(const fs::path& output, const std::string& json) {
+    if (output == "-") {
+        std::cout << json;
+        std::cout.flush();
+        if (!std::cout) throw std::runtime_error("Cannot write JSON to stdout");
+        return;
+    }
     fs::create_directories(output.parent_path());
     std::string pattern = output.string() + ".tmp.XXXXXX";
     std::vector<char> name(pattern.begin(), pattern.end());

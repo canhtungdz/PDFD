@@ -116,6 +116,7 @@ void validate_dataset(const fs::path& root, const std::vector<File>& original) {
 }
 
 void validate_output(const Options& options, const std::vector<File>& files) {
+    if (options.output == "-") return;
     const auto target = fs::weakly_canonical(options.output);
     auto input_part = options.input.begin();
     auto output_part = target.begin();

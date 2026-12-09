@@ -100,7 +100,12 @@ class Correctness(unittest.TestCase):
                             baseline = stable
                         self.assertEqual(stable, baseline)
                         self.assertGreaterEqual(result["metrics"]["threads_actual_max"], 1)
-                        self.assertLessEqual(result["metrics"]["threads_actual_max"], min(threads, (8 * MIB + 17 + size - 1) // size))
+                        # The experimental hybrid can distribute small files
+                        # across workers; only the default variant is bounded
+                        # by the largest per-file chunk count.
+                        bound = threads if result.get("variant") == "hybrid" else min(threads, (8 * MIB + 17 + size - 1) // size)
+                        self.assertLessEqual(result["metrics"]["threads_actual_max"], bound)
+                        self.assertLessEqual(result["metrics"]["verify_threads_actual"], threads)
         self.assertEqual(oracle(self.root), expected)
 
     def test_empty_and_singleton(self):
