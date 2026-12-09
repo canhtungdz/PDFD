@@ -1,4 +1,6 @@
 > Báo cáo này ghi số liệu của phiên bản trước cải tiến. Xem [báo cáo cải tiến](optimization_report.md) và [hướng dẫn thực nghiệm](optimization_experiments.md) cho thay đổi ngày 2026-12-09.
+> Kết quả trên bộ dữ liệu thực R1 được lưu riêng trong
+> [bảng median R1 Linux Kernel](../results/comparison/r1_linux_kernel_median.md).
 
 # Báo cáo hoàn thiện bốn phương pháp PDFD
 

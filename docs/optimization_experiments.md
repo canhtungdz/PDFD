@@ -24,6 +24,90 @@ cho cấu hình đó rồi chạy tiếp.
 Muốn xem cả JSON trên terminal, gọi executable trực tiếp với `--output -`.
 Các chế độ benchmark lưu file trong những phần tiếp theo vẫn hoạt động như cũ.
 
+## Đo trên R1 Linux Kernel
+
+Xem [báo cáo thực nghiệm R1](r1_improved_benchmark.md) để đọc cấu hình máy,
+quy trình đo và kết quả đã đối chiếu ground truth của lần chạy được công bố.
+
+R1 gồm cây mã nguồn của Linux 2.6.33 và 2.6.33.1. Gốc đầu vào là thư mục
+chứa **cả hai cây đã giải nén**, thường là `$HOME/datasets/R1_Linux_Kernel`
+trong Ubuntu WSL. Gói `R1_Linux_Kernel_Package` chứa archive và ground truth.
+Giữ hai cây đầu vào trên filesystem Linux để giảm chi phí đọc file nhỏ qua
+ổ Windows. Có thể kiểm tra filesystem bằng `findmnt -T "$HOME/datasets/R1_Linux_Kernel"`.
+
+```bash
+cd /mnt/e/HUS/subject/Code/TTSS/PDFD
+python3 -B tools/run_terminal.py \
+  --input "$HOME/datasets/R1_Linux_Kernel" \
+  --threads 1 2 4 8 --repeats 7 --timeout 300
+```
+
+Lệnh in 16 dòng median của bốn phương pháp chính. Nhãn `ok` xác nhận chương
+trình chạy thành công và JSON hợp lệ. Ground truth của gói R1 nằm riêng ở
+`ground_truth/R1_Linux_Kernel.json` và lệnh trên chưa đối chiếu với tệp đó.
+Xem [16 số đo median đã ghi](../results/comparison/r1_linux_kernel_median.md).
+
+Để giữ duy nhất kết quả của đợt R1 mới nhất, thêm
+`--save-latest results/r1/latest.json` vào lệnh trên. Sau khi toàn bộ cấu hình
+thành công, script thay file này bằng median và JSON của lượt đo cuối của
+từng cấu hình. Danh sách tệp trùng nằm trong
+`configurations[].last_measured_result.duplicate_groups`. Nếu đợt chạy lỗi
+hoặc hết giờ, file của đợt thành công trước vẫn được giữ.
+
+### Đo lại R1 bằng bản chưa cải tiến
+
+Baseline là commit `0d78f76`. Dùng các executable của bản build Release đã có
+tại `results/comparison/optimization_20261209/baseline-build`, hoặc tạo một
+bản build riêng theo mục 2 bên dưới. Baseline yêu cầu đường dẫn JSON. Đoạn
+lệnh dùng file tạm và giữ cùng số lượt làm nóng, số mẫu, dataset và số luồng:
+
+```bash
+cd /mnt/e/HUS/subject/Code/TTSS/PDFD
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+from statistics import median
+import subprocess
+import tempfile
+from time import perf_counter
+
+dataset = Path.home() / "datasets/R1_Linux_Kernel"
+build = Path("results/comparison/optimization_20261209/baseline-build").resolve()
+methods = {
+    "byte_compare": "dedup_byte",
+    "full_hash": "dedup_full",
+    "multi_stage": "dedup_multi",
+    "chunk_based": "dedup_chunk",
+}
+if not dataset.is_dir():
+    raise SystemExit(f"Missing dataset: {dataset}")
+with tempfile.TemporaryDirectory(prefix="pdfd-r1-baseline-") as folder:
+    output = Path(folder) / "result.json"
+    for method, name in methods.items():
+        exe = build / "methods" / method / name
+        for threads in (1, 2, 4, 8):
+            samples = []
+            for run in range(8):
+                start = perf_counter()
+                subprocess.run([
+                    str(exe), "--input", str(dataset), "--threads", str(threads),
+                    "--output", str(output),
+                ], check=True, timeout=300)
+                elapsed = perf_counter() - start
+                data = json.loads(output.read_text(encoding="utf-8"))
+                if data["method"] != method or data["threads"] != threads or data["errors"]:
+                    raise ValueError(f"Invalid output: {method}/{threads}")
+                if run > 0:
+                    samples.append(elapsed)
+            print(f"{method}/{dataset.name}/{threads}: {median(samples):.6f}s ok", flush=True)
+PY
+```
+
+Nếu tự build ở vị trí khác, sửa biến `build` trong đoạn Python. Khi đối
+chiếu với lượt chạy R1 phía trên, thời gian baseline bao gồm ghi JSON tạm,
+còn bản cải tiến xuất JSON qua stdout. Để đo riêng ảnh hưởng của mã tối ưu,
+hai bản cần dùng cùng chế độ ghi JSON và cùng vị trí lưu trữ.
+
 Chạy các lệnh Bash dưới đây trong **Ubuntu WSL**. Từ PowerShell mở Ubuntu bằng
 `wsl -d Ubuntu`. Không chạy cú pháp Bash trực tiếp trong PowerShell.
 Môi trường hiện có C++17, OpenMP, CMake và OpenSSL; hướng dẫn không cài thêm phần mềm.
