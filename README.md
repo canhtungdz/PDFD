@@ -1,7 +1,7 @@
 # Parallel Duplicate File Detection Using OpenMP
 
 > **Đồ án môn Tính toán song song** · C++17 · OpenMP · File Systems · Benchmarking  
-> **Nhóm:** 4 thành viên · **Trạng thái:** Đặc tả và kế hoạch triển khai (chưa mặc định có mã nguồn hoàn chỉnh)
+> **Nhóm:** 4 thành viên · **Trạng thái:** Cả bốn phương pháp đã triển khai; xem báo cáo kiểm chứng chung
 
 ## 1. Giới thiệu
 
@@ -73,7 +73,7 @@ Quét file → Nhóm theo kích thước → SHA-256 toàn file → Nhóm hash �
 
 **Đầu ra cần có:** bản 1 luồng, bản OpenMP, thời gian hash và tổng thời gian.
 
-**Triển khai hiện tại:** `methods/full_hash/` đã có SHA-256 toàn file, xác minh byte, CLI/JSON Contract v1.0, OpenMP với `static`/`dynamic`, kiểm thử riêng và benchmark trên dataset chung. Xem [hướng dẫn chạy](methods/full_hash/README.md), [giải thích và review code](docs/full_hash.md), [báo cáo benchmark](docs/full_hash_benchmark.md) và [đối chiếu yêu cầu](docs/full_hash_requirements.md).
+**Triển khai hiện tại:** `methods/full_hash/` dùng bản từ `feat/complete-four-methods`: SHA-256 toàn file, xác minh byte, OpenMP dynamic theo file, buffer 64 KiB và Reader POSIX. Xem [hướng dẫn hiện hành](methods/full_hash/README.md). Tài liệu `docs/full_hash*.md` và số đo cũ của Tường được giữ làm lịch sử, không mô tả phiên bản hiện tại.
 
 ### 2.3. Tùng — Parallel Multi-Stage Hashing
 
@@ -471,3 +471,24 @@ Một phương pháp chỉ được coi là hoàn thành khi: **(1)** build đư
 Mỗi thành viên **không cần chờ người khác** để viết thuật toán. Điều cả nhóm phải thống nhất từ đầu không phải là code, mà là **hợp đồng kỹ thuật**: định nghĩa file trùng, hành vi xử lý lỗi, CLI, JSON output, dataset và phép đo hiệu năng.
 
 Khi cần thay đổi contract, cập nhật phiên bản tài liệu và thống nhất với cả nhóm **trước khi** thay đổi code đang triển khai.
+
+## 11. Tái lập toàn bộ phiên bản hiện tại
+
+Cả bốn executable đã có thuật toán độc lập. Xem [báo cáo hoàn thiện](docs/completion_report.md),
+[byte comparison](methods/byte_compare/README.md), [full hashing](methods/full_hash/README.md),
+[multi-stage](methods/multi_stage/note.md) và [chunk-based](methods/chunk_based/README.md).
+Các checklist/dòng dự kiến phía trên là đặc tả ban đầu; xem báo cáo và log cho
+trạng thái thực thi hiện tại.
+
+```bash
+cmake -S . -B build-all -DCMAKE_BUILD_TYPE=Release
+cmake --build build-all -j 4
+ctest --test-dir build-all --output-on-failure
+python3 tools/validate_all.py --output results/comparison/validation_new --ubsan --benchmark --repeats 7
+```
+
+Chạy trong Linux/Ubuntu WSL. Các script correctness/benchmark chung nhận
+`--exe METHOD=/absolute/path/to/executable` lặp lại cho từng phương pháp;
+không phụ thuộc cấu trúc nội bộ của executable. Output validation phải mới.
+
+Kiểm chứng sau khi ghép các nhánh và lựa chọn bản full hashing: xem [merge validation](docs/merge_validation.md). Số đo trong báo cáo four-methods thuộc môi trường Linux/WSL đã ghi, không phải số đo mới trên máy hiện tại.

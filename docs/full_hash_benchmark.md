@@ -1,5 +1,7 @@
 # Full-File Hashing — báo cáo theo dataset chung
 
+> Tài liệu lịch sử của bản Tường (PR #2). Phiên bản hiện hành dùng [full hashing từ four-methods](../methods/full_hash/README.md); các lệnh, metrics và số đo bên dưới thuộc bản cũ.
+
 Ngày: **30/10/2026**. Thành viên: **Tường**, nhánh **vantuong**.
 Bộ số đo được tạo trên base **f54142f**. Khi chuẩn bị tích hợp ngày 08/12/2026,
 nhánh đã cập nhật main **97c4394**; số đo lịch sử không được ghi lại thành số đo mới.

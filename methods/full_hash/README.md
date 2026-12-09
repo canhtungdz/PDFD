@@ -1,42 +1,49 @@
-# Full-File Hashing — Tường
+# Parallel Full-File Hashing
 
-Chương trình C++17/OpenMP/OpenSSL độc lập, executable **dedup_full**.
+Lọc kích thước, tính SHA-256 nguyên file qua OpenSSL EVP, nhóm theo (size,digest), rồi xác minh byte. Khi có collision, tách đầy đủ các lớp nội dung.
 
-Từ gốc repo, trong Ubuntu/WSL:
+## OpenMP và bộ nhớ
 
-~~~bash
-cmake -S methods/full_hash -B build/full_hash -DCMAKE_BUILD_TYPE=Release -DFULL_HASH_BUILD_TESTS=ON
+OpenMP dynamic scheduling theo file. Mỗi file có descriptor, buffer 64 KiB và EVP context riêng. Hash ghi vào mảng cấp trước; gom nhóm và xác minh sau barrier.
+
+Hash đọc B byte ứng viên: O(B), phần tính toán lý tưởng O(B/P). Xác minh collision xấu nhất O(n²S). RAM O(F + P*64 KiB), cộng buffer xác minh/đường dẫn/kết quả.
+
+Cùng một hàm chạy 1/N luồng. Mảng kết quả, metrics và exception được cấp trước;
+worker chỉ ghi chỉ số riêng. Exception bắt trong parallel region, rethrow sau
+barrier. Không stream seek chung, không push_back chung. Bộ đếm byte là byte
+logic thực sự được đọc, không phải dung lượng vật lý hay lưu lượng ổ đĩa.
+
+## CLI và file
+
+Quét regular file gồm ẩn/rỗng; bỏ symlink và FIFO, giữ từng đường dẫn hardlink.
+Kiểm tra mở đọc cả singleton, snapshot trước/sau đọc và rescan inventory.
+Lỗi đọc/ghi/CLI/dataset đổi trả exit khác 0. Nguồn chỉ được đọc. Tên file cần
+UTF-8 hợp lệ. Output nằm ngoài input, không là symlink/hardlink; ghi qua file
+ tạm rồi rename. Lỗi trước ghi giữ output cũ: caller phải kiểm tra exit code.
+
+JSON Contract v1.0, method `full_hash`, paths tương đối với input, dấu `/`,
+files và groups sắp xếp ổn định, errors=[] khi thành công. Metrics bổ sung
+thời gian scan/hash/verify/validation, byte logic và worker thực tế.
+
+## Build và kiểm thử
+
+Linux/POSIX; Windows dùng Ubuntu WSL. C++17, CMake >=3.16, OpenMP, OpenSSL Crypto.
+
+```bash
+cmake -S methods/full_hash -B build/full_hash -DCMAKE_BUILD_TYPE=Release
 cmake --build build/full_hash -j 4
+build/full_hash/dedup_full --input /path/input --threads 4 --output /path/outside-input/result.json
 ctest --test-dir build/full_hash --output-on-failure
+```
 
-if [ -e datasets/common ]; then
-  python3 tools/generate_dataset.py --root datasets/common --verify
-else
-  python3 tools/generate_dataset.py --root datasets/common --seed 20261030
-fi
-./build/full_hash/dedup_full --input ./datasets/common/d1_small --threads 4 \
-  --output ./results/full_hash/d1_small/threads_4.json
-~~~
+Không cần executable hay thư viện của phương pháp khác. Hạ tầng CLI, filesystem,
+JSON có bản cục bộ từ chunk_based đã review, đổi namespace và bỏ CLI/metrics
+chunk; không tái sử dụng thuật toán chunk hashing. Python >=3.9 cho contract
+test chung trong repository. Core C++ test kiểm tra collision giả lập, EOF,
+snapshot cũ, thêm/xóa và thay file bằng symlink.
 
-Thêm --schedule static hoặc --schedule dynamic để chọn cách phân lịch.
-Dataset phải bất biến. Output nằm ngoài input. Exit khác 0 là lỗi, xem stderr.
-
-Sau khi chuẩn bị dataset như trên, chạy benchmark trên bộ chung:
-
-~~~bash
-python3 methods/full_hash/tools/experiment.py --exe build/full_hash/dedup_full \
-  --build-dir build/full_hash --root datasets/common \
-  --output results/full_hash/shared_reproduce_01 --runs 7
-~~~
-
-Runner chỉ đọc suite chung và manifest, kiểm tra Release và dữ liệu trước/sau.
-Không tự tạo dataset riêng. Chọn output mới để giữ nguyên các thí nghiệm cũ.
-
-- [Hướng dẫn thuật toán, OpenMP, kiểm thử và review](../../docs/full_hash.md)
-- [Báo cáo benchmark tại máy](../../docs/full_hash_benchmark.md)
-- [Đối chiếu yêu cầu và kiểm tra ngày 25/11/2026](../../docs/full_hash_requirements.md)
-- include/full_hash.hpp: các kiểu dữ liệu và giao diện.
-- src/main.cpp: CLI; src/full_hash.cpp: thuật toán và ghi JSON.
-- tests/: unit và contract test; tools/: thí nghiệm tái lập và vẽ biểu đồ.
-
-Không cần executable hoặc mã nguồn của ba phương pháp còn lại.
+Xem `tools/validate_all.py` và [báo cáo chung](../../docs/completion_report.md).
+Dataset phải bất biến; stat/rescan không tạo filesystem snapshot nguyên tử.
+Chưa kiểm thử macOS/32-bit, chưa có Windows native. RSS lấy trước serialize,
+không phải phép đo peak toàn process từ bên ngoài. I/O và overhead có thể làm
+nhiều worker chậm hơn; không bảo đảm speedup tuyến tính.

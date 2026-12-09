@@ -1,5 +1,7 @@
 # Chuẩn bị triển khai Full-File Hashing — Tường
 
+> Tài liệu lịch sử của bản Tường (PR #2). Phiên bản hiện hành dùng [full hashing từ four-methods](../methods/full_hash/README.md); các lệnh, metrics và số đo bên dưới thuộc bản cũ.
+
 Ngày chuẩn bị: 30/10/2026. Nhánh: `vantuong`.
 Đây là kế hoạch trước triển khai, chưa phải báo cáo kiểm thử hoặc benchmark.
 

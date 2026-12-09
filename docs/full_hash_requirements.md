@@ -1,5 +1,7 @@
 # Đối chiếu yêu cầu Full Hashing — Tường
 
+> Tài liệu lịch sử của bản Tường (PR #2). Phiên bản hiện hành dùng [full hashing từ four-methods](../methods/full_hash/README.md); các lệnh, metrics và số đo bên dưới thuộc bản cũ.
+
 Ngày kiểm tra: **25/11/2026**. Nhánh local: **vantuong**.
 Đối chiếu README Contract v1.0 tại main **f54142f** sau khi fetch origin.
 

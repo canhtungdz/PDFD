@@ -1,5 +1,7 @@
 # Thử nghiệm cũ Full-File Hashing — dataset riêng
 
+> Tài liệu lịch sử của bản Tường (PR #2). Phiên bản hiện hành dùng [full hashing từ four-methods](../methods/full_hash/README.md); các lệnh, metrics và số đo bên dưới thuộc bản cũ.
+
 Lưu để tái lập số đo trước khi cập nhật main f54142f. Không dùng bộ này để so sánh chung bốn phương pháp.
 Báo cáo hiện hành: [dataset chung](full_hash_benchmark.md).
 

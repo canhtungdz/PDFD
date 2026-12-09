@@ -1,5 +1,7 @@
 # Full-File Hashing — Tường
 
+> Tài liệu lịch sử của bản Tường (PR #2). Phiên bản hiện hành dùng [full hashing từ four-methods](../methods/full_hash/README.md); các lệnh, metrics và số đo bên dưới thuộc bản cũ.
+
 Phần triển khai độc lập của Tường. Executable: **dedup_full**.
 Tuân thủ CLI/JSON Contract v1.0 trong README gốc.
 Nội dung được đối chiếu với code ngày **25/11/2026**, theo main **f54142f**.
