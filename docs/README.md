@@ -4,16 +4,24 @@ README gốc là đặc tả Contract v1.0. Khung repo đã có:
 
 - Bốn thư mục phương pháp với CMake riêng và src/main.cpp.
 - CMake gốc để build cả bốn executable.
-- Script sinh/kiểm tra dataset chung; hai script khởi tạo cho correctness và benchmark chung.
+- Script sinh/kiểm tra dataset chung, correctness và benchmark cho cả bốn phương pháp.
 - Thư mục datasets và results với quy tắc bỏ qua dữ liệu sinh ra trong Git.
 
 ## Trạng thái hiện tại
 
 Cả bốn phương pháp đã có thuật toán thực thi độc lập. `tools/test_correctness.py`
 và `tools/benchmark.py` kiểm chứng chung theo Contract v1.0. Xem
-[báo cáo hoàn thiện](completion_report.md) và README của từng phương pháp.
+[báo cáo hoàn thiện](completion_report.md), [kiểm chứng sau merge](merge_validation.md) và README của từng phương pháp.
 `tools/validate_all.py` chạy build, correctness, UBSan và benchmark trong cùng
 phiên Linux, ưu tiên dataset chung có sẵn hoặc sinh dataset tạm bằng script chung.
+Full hashing hiện hành lấy từ `feat/complete-four-methods`, cùng phiên bản với bộ benchmark chung.
+Multi-stage và Chunk-based giữ nguyên mã thuật toán giữa hai nhánh.
+
+## Tài liệu Full Hashing
+
+- [Hướng dẫn hiện hành](../methods/full_hash/README.md): cấu trúc module, POSIX Reader, buffer 64 KiB, OpenMP dynamic và kiểm thử chung.
+- [Báo cáo four-methods](completion_report.md): số đo trên phiên bản four-methods trong môi trường Linux/WSL đã ghi.
+- Các tài liệu `full_hash*.md` và kết quả `results/full_hash/` của PR #2 được giữ để tham khảo lịch sử; mô tả bản cũ của Tường.
 
 ## Build
 
@@ -57,4 +65,3 @@ python3 tools/validate_all.py --output results/comparison/validation_new --ubsan
 
 Output phải là thư mục mới. Xem báo cáo về giới hạn kiểm chứng, cấu hình máy,
 dataset và phương pháp đo; không coi benchmark WSL là kết luận cho mọi ổ đĩa.
-

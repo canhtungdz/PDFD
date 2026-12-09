@@ -1,0 +1,33 @@
+{
+  "seed": 20261040,
+  "files": [
+    {
+      "file": "original.bin",
+      "size": 16,
+      "sha256": "73dade2683e4ab2aa0b31203044980a59b05b5cb2227e96721bb6e94f9ad07bd"
+    },
+    {
+      "file": "copy.bin",
+      "size": 16,
+      "sha256": "73dade2683e4ab2aa0b31203044980a59b05b5cb2227e96721bb6e94f9ad07bd"
+    },
+    {
+      "file": "hard.bin",
+      "size": 16,
+      "sha256": "73dade2683e4ab2aa0b31203044980a59b05b5cb2227e96721bb6e94f9ad07bd"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "size_bytes": 16,
+      "files": [
+        "copy.bin",
+        "hard.bin",
+        "original.bin"
+      ]
+    }
+  ],
+  "file_count": 3,
+  "total_bytes": 48,
+  "redundant_copy_fraction": 0.6666666666666666
+}

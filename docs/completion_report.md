@@ -4,6 +4,10 @@
 
 Báo cáo kiểm chứng cả bốn executable theo Contract v1.0 của phiên bản trên nhánh `feat/complete-four-methods`.
 
+## Lưu ý khi tích hợp vào main
+
+Bản tích hợp dùng full hashing từ `feat/complete-four-methods` theo lựa chọn của người dùng. Mã thuật toán cả bốn phương pháp khớp nhánh này. Các số đo Linux bên dưới là kết quả đã ghi trên nhánh đó; lần tích hợp hiện tại kiểm chứng build/correctness trên macOS, không chạy lại benchmark. Xem [kiểm chứng tích hợp](merge_validation.md).
+
 ## Công việc đã thực hiện
 
 - `byte_compare`: thay scaffold bằng so sánh byte theo nhóm kích thước; OpenMP dynamic scheduling trên các nhóm, không dùng hash.

@@ -73,6 +73,8 @@ Quét file → Nhóm theo kích thước → SHA-256 toàn file → Nhóm hash �
 
 **Đầu ra cần có:** bản 1 luồng, bản OpenMP, thời gian hash và tổng thời gian.
 
+**Triển khai hiện tại:** `methods/full_hash/` dùng bản từ `feat/complete-four-methods`: SHA-256 toàn file, xác minh byte, OpenMP dynamic theo file, buffer 64 KiB và Reader POSIX. Xem [hướng dẫn hiện hành](methods/full_hash/README.md). Tài liệu `docs/full_hash*.md` và số đo cũ của Tường được giữ làm lịch sử, không mô tả phiên bản hiện tại.
+
 ### 2.3. Tùng — Parallel Multi-Stage Hashing
 
 **Ý tưởng:** Chỉ đọc toàn bộ những file còn khả năng trùng sau các bước lọc rẻ hơn.
@@ -488,6 +490,9 @@ python3 tools/validate_all.py --output results/comparison/validation_new --ubsan
 Chạy trong Linux/Ubuntu WSL. Các script correctness/benchmark chung nhận
 `--exe METHOD=/absolute/path/to/executable` lặp lại cho từng phương pháp;
 không phụ thuộc cấu trúc nội bộ của executable. Output validation phải mới.
+
+Xem [kiểm chứng tích hợp trước cải tiến](docs/merge_validation.md) để biết
+cách các nhánh ban đầu được ghép và phiên bản full hashing được chọn.
 
 ## 12. Cải tiến và so sánh trước/sau
 

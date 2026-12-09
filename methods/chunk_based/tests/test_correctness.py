@@ -113,6 +113,7 @@ class Correctness(unittest.TestCase):
         self.put("only", b"only")
         validate(self.run_dedup(), [], 1)
 
+    @unittest.skipIf(sys.platform == "darwin", "macOS filesystem rejects invalid UTF-8 filenames")
     def test_invalid_utf8_filename_is_an_error(self):
         self.put("copy", b"same")
         self.output.write_bytes(b"previous output")

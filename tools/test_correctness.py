@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import random
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -151,6 +152,7 @@ class Contract(unittest.TestCase):
             for method in EXECUTABLES: self.invoke(method,ok=False)
         finally: folder.chmod(0o700)
 
+    @unittest.skipIf(sys.platform == "darwin", "macOS filesystem rejects invalid UTF-8 filenames")
     def test_invalid_utf8(self):
         self.put("copy",b"same")
         bad=os.fsencode(self.root)+b"/bad_\xff"
