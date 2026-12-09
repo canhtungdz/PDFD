@@ -1,11 +1,13 @@
 #include "dedup.hpp"
 #include <algorithm>
+#include <exception>
+#include <omp.h>
 
 namespace full_hash {
 bool equal_bytes(const File& a, const File& b, Metrics& metrics) {
     Reader left(a), right(b);
     if (a.size() != b.size()) return false;
-    std::array<unsigned char, buffer_size> x {}, y {};
+    thread_local std::array<unsigned char, buffer_size> x, y;
     bool equal = true;
     for (std::uint64_t offset = 0; offset < a.size();) {
         auto length = static_cast<std::size_t>(std::min<std::uint64_t>(x.size(), a.size() - offset));
@@ -18,7 +20,7 @@ bool equal_bytes(const File& a, const File& b, Metrics& metrics) {
     left.validate(); right.validate();
     return equal;
 }
-std::vector<Group> verify_candidates(const std::vector<File>& files, const std::vector<Group>& candidates, Metrics& metrics) {
+static std::vector<Group> verify_serial(const std::vector<File>& files, const std::vector<Group>& candidates, Metrics& metrics) {
     std::vector<Group> duplicates;
     for (const auto& candidate : candidates) {
         std::vector<Group> classes;
@@ -38,5 +40,36 @@ std::vector<Group> verify_candidates(const std::vector<File>& files, const std::
     }
     std::sort(duplicates.begin(), duplicates.end(), [](const Group& a, const Group& b) { return a.front() < b.front(); });
     return duplicates;
+}
+std::vector<Group> verify_candidates(const std::vector<File>& files, const std::vector<Group>& candidates, Metrics& metrics, int threads) {
+    std::uint64_t budget = 0;
+    for (const auto& group : candidates) for (auto i : group)
+        budget = std::min<std::uint64_t>(1024 * 1024, budget + std::min<std::uint64_t>(files[i].size(), 1024 * 1024));
+    if (threads <= 1 || candidates.size() < 2 || budget < 1024 * 1024)
+        return verify_serial(files, candidates, metrics);
+    const int workers = static_cast<int>(std::min<std::size_t>(threads, candidates.size()));
+    std::vector<std::vector<Group>> groups(candidates.size());
+    std::vector<Metrics> counters(candidates.size());
+    std::vector<std::exception_ptr> errors(candidates.size());
+    int actual = 1;
+    #pragma omp parallel num_threads(workers)
+    {
+        #pragma omp single
+        actual = omp_get_num_threads();
+        #pragma omp for schedule(dynamic, 1)
+        for (std::size_t i = 0; i < candidates.size(); ++i) {
+            try { groups[i] = verify_serial(files, {candidates[i]}, counters[i]); }
+            catch (...) { errors[i] = std::current_exception(); }
+        }
+    }
+    std::vector<Group> output;
+    for (std::size_t i = 0; i < candidates.size(); ++i) {
+        if (errors[i]) std::rethrow_exception(errors[i]);
+        metrics.verify_bytes += counters[i].verify_bytes;
+        for (auto& group : groups[i]) output.push_back(std::move(group));
+    }
+    metrics.threads_actual = std::max(metrics.threads_actual, actual);
+    std::sort(output.begin(), output.end(), [](const Group& a, const Group& b) { return a.front() < b.front(); });
+    return output;
 }
 } // namespace full_hash

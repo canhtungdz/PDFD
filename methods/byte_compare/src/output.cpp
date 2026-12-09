@@ -1,3 +1,4 @@
+#include <iostream>
 #include "dedup.hpp"
 #include <cerrno>
 #include <cstdio>
@@ -75,6 +76,12 @@ std::string serialize(const Result& result, const Options& options) {
     return out.str();
 }
 void write_output(const fs::path& output, const std::string& json) {
+    if (output == "-") {
+        std::cout << json;
+        std::cout.flush();
+        if (!std::cout) throw std::runtime_error("Cannot write JSON to stdout");
+        return;
+    }
     fs::create_directories(output.parent_path());
     std::string pattern = output.string() + ".tmp.XXXXXX";
     std::vector<char> name(pattern.begin(), pattern.end());

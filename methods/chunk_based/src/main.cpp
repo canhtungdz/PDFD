@@ -8,7 +8,7 @@ int main(int argc, char** argv) {
         if (options.help) {
             std::cout << "Usage: dedup_chunk --input <directory> --threads <N> --output <result.json> [--chunk-size <bytes>]\n"
                       << "Parallel chunk SHA-256 (OpenSSL EVP), followed by exact byte verification.\n"
-                      << "Default chunk size: 1048576 bytes. Output must be outside input.\n";
+                      << "Default chunk size: 1048576 bytes. Use --output - for stdout; file output must be outside input.\n";
             return 0;
         }
         auto result = chunk::detect(options);

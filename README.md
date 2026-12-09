@@ -488,3 +488,10 @@ python3 tools/validate_all.py --output results/comparison/validation_new --ubsan
 Chạy trong Linux/Ubuntu WSL. Các script correctness/benchmark chung nhận
 `--exe METHOD=/absolute/path/to/executable` lặp lại cho từng phương pháp;
 không phụ thuộc cấu trúc nội bộ của executable. Output validation phải mới.
+
+## 12. Cải tiến và so sánh trước/sau
+
+Xem [hướng dẫn tự thực nghiệm](docs/optimization_experiments.md) để build bản
+mốc mà không đổi nhánh, kiểm thử, đo xen kẽ trước/sau và quét kích thước chunk/
+vùng mẫu. [Báo cáo cải tiến](docs/optimization_report.md) ghi kết quả đo thực tế.
+Các kết quả trong báo cáo hoàn thiện trước đó thuộc phiên bản trước cải tiến.

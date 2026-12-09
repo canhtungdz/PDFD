@@ -3,6 +3,15 @@
 Thành viên phụ trách: **Tùng**. Executable: `dedup_multi`.
 Chạy tất cả lệnh bên dưới từ **thư mục gốc repo `PDFD`**.
 
+Cập nhật 2026-12-09: có `--sample-size <bytes>` (mặc định 65536). Giá trị khác
+mặc định dùng tên stage `first_sample`/`last_sample`, ghi kích thước mẫu thực
+tế trong JSON. Digest được tái sử dụng chỉ khi vùng đọc chính xác là toàn bộ
+file và đã băm ở stage trước; vùng chồng lấn một phần vẫn được băm riêng.
+`bytes_read` chỉ cộng byte thực sự đọc. Context/buffer tái sử dụng theo worker;
+stage hash dưới 1 MiB byte cần đọc chạy tuần tự. Helper giới hạn worker theo
+số nhiệm vụ. Byte verification, snapshot và rescan vẫn giữ nguyên.
+Xem [hướng dẫn thực nghiệm trước/sau](../../docs/optimization_experiments.md).
+
 ## 1. Build trên macOS hiện tại
 
 Máy hiện dùng GCC 15, CMake, OpenMP và OpenSSL của Homebrew:

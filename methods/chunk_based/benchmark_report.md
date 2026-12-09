@@ -1,5 +1,8 @@
 # Bàn giao và thực nghiệm — Parallel Chunk-Based Hashing (Tuấn)
 
+> Báo cáo lịch sử của phiên bản tháng 11/2026. Cải tiến mã nguồn và số đo
+> ngày 2026-12-09 được ghi riêng trong [báo cáo cải tiến](../../docs/optimization_report.md).
+
 Lần kiểm chứng hoàn tất lúc **20:17:42 13/11/2026 (UTC+7)**, trên nhánh `feat/tuan-chunk-based`.
 Phần của Tuấn đã có mã nguồn, build độc lập/tích hợp, correctness, benchmark và tài liệu.
 Chưa stage, commit hoặc push. Phạm vi thay đổi nằm trong `methods/chunk_based/` và `results/chunk_based/`.

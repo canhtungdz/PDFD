@@ -115,12 +115,26 @@ của nguyên file và không phải BLAKE3**. Test dùng Python `hashlib` +
 
 ## OpenMP và bộ nhớ
 
+Xem thêm [hướng dẫn thực nghiệm trước/sau](../../docs/optimization_experiments.md)
+và [báo cáo cải tiến](../../docs/optimization_report.md).
+
+Build còn tạo `dedup_chunk_hybrid`, biến thể thực nghiệm có CLI giống
+`dedup_chunk`. File tối đa một chunk được hash song song theo file, file lớn
+song song theo chunk; không lồng hai team. Fingerprint và nhóm duplicate
+giống bản chính, JSON thêm `variant: hybrid`. Biến thể được đo riêng qua
+`tools/experiment_optimizations.py --hybrid-exe <đường_dẫn_executable>`.
+
 `parallel` + `for schedule(static)` phân các chỉ số chunk. `static` phù hợp
-vì mọi chunk trừ chunk cuối có cùng kích thước. Số worker cho mỗi file là
-`min(threads_requested, max(1, chunk_count))`; file rỗng không mở parallel region.
+vì mọi chunk trừ chunk cuối có cùng kích thước. Một team phục vụ toàn bộ danh
+sách file ứng viên, buffer/context được dùng lại giữa các file. Số worker là
+`min(threads_requested, max(1, max_chunk_count))` trên danh sách ứng viên.
+File vẫn xử lý lần lượt; file nhỏ không tạo thêm công việc hash cho nhiều luồng.
+Danh sách rỗng không mở parallel region; file rỗng có 0 chunk.
 Hai phiên bản 1/N luồng dùng cùng một hàm và công thức fingerprint.
 Runtime có thể cấp ít worker hơn (ví dụ `OMP_THREAD_LIMIT=2`); trường `threads`
-vẫn ghi số yêu cầu, còn `metrics.threads_actual_max` ghi mức tối đa thực tế.
+vẫn ghi số yêu cầu, còn `metrics.threads_actual_max` ghi mức tối đa thực tế
+ở bước hash. `metrics.verify_threads_actual` ghi worker xác minh riêng.
+Xác minh song song giữa các nhóm độc lập khi có ít nhất hai nhóm và đủ 1 MiB ứng viên.
 Correctness test kiểm tra kết quả và giới hạn hợp lệ, không giả định runtime
 luôn cấp đủ worker.
 
@@ -129,8 +143,8 @@ luôn cấp đủ worker.
 | Buffer 64 KiB, EVP context, offset, remaining | Riêng từng luồng |
 | Descriptor file | Chia sẻ chỉ đọc; `pread` không thay vị trí đọc chung |
 | `hashes` | Cấp phát đủ `C` phần tử trước; iteration `i` chỉ ghi `hashes[i]` |
-| `failures` | Cấp phát trước; luồng `tid` chỉ ghi ô `failures[tid]` |
-| Map nhóm, kết quả, metrics | Cập nhật tuần tự ngoài parallel region |
+| `errors` | Worker ghi ô riêng; `single` có thể ghi ô 0 sau barrier khi setup/aggregation lỗi |
+| Map nhóm, kết quả, metrics | Cập nhật ngoài region hoặc bởi `single` sau barrier |
 | Số luồng thực tế | Ghi bởi `single`, đọc sau barrier |
 
 Không `push_back` chung trong parallel region, không khóa `critical` quanh
@@ -238,7 +252,7 @@ grouping, serialize, startup và ghi output.
 
 Ít file lớn có đủ chunk là tình huống phù hợp. File nhỏ chỉ có 1 chunk nên
 không có song song bên trong file; scan, syscall và khởi tạo EVP có thể chiếm
-đa số thời gian. Xác minh byte hiện tuần tự. Disk bandwidth, cache và OpenMP
+đa số thời gian. Xác minh byte song song giữa các nhóm khi đủ việc. Disk bandwidth, cache và OpenMP
 overhead có thể làm nhiều luồng chậm hơn; không bảo đảm speedup tuyến tính.
 
 Dataset phải bất biến. Snapshot inode/device/size/mode/mtime/ctime và rescan

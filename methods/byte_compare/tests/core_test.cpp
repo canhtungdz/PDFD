@@ -29,6 +29,21 @@ int main() {
         byte_compare::Metrics metrics;
         auto groups = byte_compare::verify_candidates(files, {{0, 1, 2, 3, 4}}, metrics);
         require(groups == std::vector<byte_compare::Group>{{0, 2}, {1, 3}}, "Collision partition failed");
+        byte_compare::fs::path parallel_root = root / "parallel";
+        byte_compare::fs::create_directory(parallel_root);
+        for (int i = 0; i < 96; ++i) {
+            std::string content(32768, static_cast<char>(i % 12));
+            std::ofstream(parallel_root / std::to_string(i), std::ios::binary) << content;
+        }
+        auto parallel_files = byte_compare::scan(parallel_root);
+        byte_compare::Group all(parallel_files.size());
+        std::iota(all.begin(), all.end(), 0);
+        byte_compare::Metrics serial_metrics, parallel_metrics;
+        const auto expected = byte_compare::verify_candidates(parallel_files, {all}, serial_metrics);
+        for (int repeat = 0; repeat < 3; ++repeat)
+            require(byte_compare::verify_bucket_parallel(parallel_files, all, parallel_metrics, 4) == expected, "Parallel bucket partition failed");
+        std::ofstream(parallel_files.front().path, std::ios::trunc) << "changed";
+        must_fail([&] { byte_compare::verify_bucket_parallel(parallel_files, all, parallel_metrics, 4); });
         byte_compare::Reader reader(files[0]);
         unsigned char buffer[16];
         must_fail([&] { reader.read(buffer, sizeof(buffer), 0); }); // EOF is an error.

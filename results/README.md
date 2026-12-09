@@ -1,5 +1,8 @@
 # Kết quả thực nghiệm
 
+Số đo median do người dùng cung cấp cho bộ dữ liệu R1 được lưu trong
+[báo cáo R1 Linux Kernel](comparison/r1_linux_kernel_median.md).
+
 Mỗi thành viên quản lý JSON của từng lần chạy, CSV tổng hợp và biểu đồ benchmark
 trong thư mục phương pháp của mình:
 

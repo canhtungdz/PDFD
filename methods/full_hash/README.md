@@ -4,7 +4,13 @@ Lọc kích thước, tính SHA-256 nguyên file qua OpenSSL EVP, nhóm theo (si
 
 ## OpenMP và bộ nhớ
 
-OpenMP dynamic scheduling theo file. Mỗi file có descriptor, buffer 64 KiB và EVP context riêng. Hash ghi vào mảng cấp trước; gom nhóm và xác minh sau barrier.
+File lớn được cấp việc trước, OpenMP dynamic scheduling theo file. Khi mọi
+file ứng viên không quá 64 KiB, mỗi lượt cấp việc gom 8 file. Descriptor riêng
+từng file; buffer 64 KiB và EVP context riêng mỗi worker, được reset và tái sử
+dụng giữa các file. Tổng dung lượng ứng viên dưới 1 MiB hash tuần tự.
+Hash ghi vào mảng cấp trước, gom nhóm sau barrier. Xác minh byte song song
+giữa các nhóm độc lập khi có ít nhất hai nhóm và đủ 1 MiB ứng viên. Bộ đếm,
+kết quả và exception riêng theo nhóm, tổng hợp sau barrier.
 
 Hash đọc B byte ứng viên: O(B), phần tính toán lý tưởng O(B/P). Xác minh collision xấu nhất O(n²S). RAM O(F + P*64 KiB), cộng buffer xác minh/đường dẫn/kết quả.
 
@@ -42,7 +48,8 @@ chunk; không tái sử dụng thuật toán chunk hashing. Python >=3.9 cho con
 test chung trong repository. Core C++ test kiểm tra collision giả lập, EOF,
 snapshot cũ, thêm/xóa và thay file bằng symlink.
 
-Xem `tools/validate_all.py` và [báo cáo chung](../../docs/completion_report.md).
+Xem `tools/validate_all.py`, [báo cáo chung](../../docs/completion_report.md)
+và [hướng dẫn thực nghiệm trước/sau](../../docs/optimization_experiments.md).
 Dataset phải bất biến; stat/rescan không tạo filesystem snapshot nguyên tử.
 Chưa kiểm thử macOS/32-bit, chưa có Windows native. RSS lấy trước serialize,
 không phải phép đo peak toàn process từ bên ngoài. I/O và overhead có thể làm

@@ -7,6 +7,7 @@
 #include <cstring>
 #include <map>
 #include <memory>
+#include <optional>
 #include <openssl/evp.h>
 #include <stdexcept>
 
@@ -27,11 +28,11 @@ std::size_t file_count(const Groups& groups) {
 
 Digest hash_range(const File& file, std::uint64_t offset, std::uint64_t length) {
     Reader reader(file);
-    const std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> context(EVP_MD_CTX_new(), EVP_MD_CTX_free);
+    thread_local const std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> context(EVP_MD_CTX_new(), EVP_MD_CTX_free);
     if (!context || EVP_DigestInit_ex(context.get(), EVP_sha256(), nullptr) != 1) {
         throw std::runtime_error("Cannot initialize SHA-256 for " + file.relative);
     }
-    std::vector<unsigned char> buffer(static_cast<std::size_t>(std::min<std::uint64_t>(buffer_bytes, length)));
+    thread_local std::array<unsigned char, buffer_bytes> buffer;
     std::uint64_t done = 0;
     while (done < length) {
         const auto count = static_cast<std::size_t>(std::min<std::uint64_t>(buffer.size(), length - done));
@@ -53,7 +54,7 @@ Digest hash_range(const File& file, std::uint64_t offset, std::uint64_t length) 
 enum class HashPart { first, last, full };
 
 Groups filter_hash(const std::vector<File>& files, const Groups& candidates, HashPart part,
-                   int threads, int& actual, Stage& metrics) {
+                   int threads, int& actual, Stage& metrics, std::uint64_t sample_size, std::vector<std::optional<Digest>>& full_cache) {
     const auto started = Clock::now();
     Group work;
     work.reserve(file_count(candidates));
@@ -61,12 +62,25 @@ Groups filter_hash(const std::vector<File>& files, const Groups& candidates, Has
     metrics.input_files = work.size();
     std::vector<Digest> digests(work.size());
     std::vector<std::uint64_t> read_counts(work.size());
-    parallel_items(work.size(), threads, actual, [&](std::size_t index) {
+    std::uint64_t budget = 0;
+    for (auto i : work) {
+        const auto length = part == HashPart::full ? files[i].size() : std::min(sample_size, files[i].size());
+        if (!(length == files[i].size() && full_cache[i]))
+            budget = std::min<std::uint64_t>(1024 * 1024, budget + std::min<std::uint64_t>(length, 1024 * 1024));
+    }
+    parallel_items(work.size(), budget < 1024 * 1024 ? 1 : threads, actual, [&](std::size_t index) {
         const auto& file = files[work[index]];
-        const auto length = part == HashPart::full ? file.size() : std::min(sample_bytes, file.size());
+        const auto length = part == HashPart::full ? file.size() : std::min(sample_size, file.size());
         const auto offset = part == HashPart::last ? file.size() - length : 0;
-        digests[index] = hash_range(file, offset, length);
-        read_counts[index] = length;
+        // Reuse only an exact full-file range (including the empty file).
+        // Distinct work indices refer to distinct files within each stage.
+        if (length == file.size() && full_cache[work[index]]) {
+            digests[index] = *full_cache[work[index]];
+        } else {
+            digests[index] = hash_range(file, offset, length);
+            read_counts[index] = length;
+            if (length == file.size()) full_cache[work[index]] = digests[index];
+        }
     });
 
     Groups filtered;
@@ -145,6 +159,7 @@ Verification verify_groups(const std::vector<File>& files, const Groups& candida
 Result detect(const Options& options) {
     const auto started = Clock::now();
     Result result;
+    result.sample_size = options.sample_size;
     omp_set_dynamic(0);
     const auto scan_started = Clock::now();
     result.files = scan_files(options.input);
@@ -160,10 +175,13 @@ Result detect(const Options& options) {
     for (auto& entry : sizes) if (entry.second.size() >= 2) candidates.push_back(std::move(entry.second));
     result.stages.push_back({"size", result.files.size(), file_count(candidates), candidates.size(), 0, elapsed(size_started)});
 
+    std::vector<std::optional<Digest>> full_cache(result.files.size());
     for (const auto part : {HashPart::first, HashPart::last, HashPart::full}) {
         Stage stage;
         stage.name = part == HashPart::first ? "first_64k" : part == HashPart::last ? "last_64k" : "full_sha256";
-        candidates = filter_hash(result.files, candidates, part, options.threads, result.threads_actual, stage);
+        if (options.sample_size != sample_bytes && part != HashPart::full)
+            stage.name = part == HashPart::first ? "first_sample" : "last_sample";
+        candidates = filter_hash(result.files, candidates, part, options.threads, result.threads_actual, stage, options.sample_size, full_cache);
         result.bytes_read += stage.bytes_read;
         result.stages.push_back(stage);
     }

@@ -51,6 +51,7 @@ private:
 };
 bool equal_bytes(const File& a, const File& b, Metrics& metrics);
 std::vector<Group> verify_candidates(const std::vector<File>& files, const std::vector<Group>& candidates, Metrics& metrics);
+std::vector<Group> verify_bucket_parallel(const std::vector<File>& files, const Group& candidate, Metrics& metrics, int threads);
 Result detect(const Options& options);
 std::string serialize(const Result& result, const Options& options);
 void write_output(const fs::path& output, const std::string& json);

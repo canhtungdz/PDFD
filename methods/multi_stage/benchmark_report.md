@@ -1,5 +1,8 @@
 # Số đo thử Multi-Stage Hashing
 
+> Số đo lịch sử trên macOS. Cải tiến mã nguồn và thực nghiệm WSL ngày
+> 2026-12-09 được ghi trong [báo cáo cải tiến](../../docs/optimization_report.md).
+
 Đây là kết quả thực đo trên máy phát triển, dùng dataset nhỏ để xác nhận toàn bộ
 quy trình chạy và phân tích sơ bộ. Chưa phải bảng benchmark chính thức trên Linux.
 
