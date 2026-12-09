@@ -1,7 +1,7 @@
 # Parallel Duplicate File Detection Using OpenMP
 
 > **Đồ án môn Tính toán song song** · C++17 · OpenMP · File Systems · Benchmarking  
-> **Nhóm:** 4 thành viên · **Trạng thái:** Đặc tả và kế hoạch triển khai (chưa mặc định có mã nguồn hoàn chỉnh)
+> **Nhóm:** 4 thành viên · **Trạng thái:** Cả bốn phương pháp đã triển khai; xem báo cáo kiểm chứng chung
 
 ## 1. Giới thiệu
 
@@ -469,3 +469,22 @@ Một phương pháp chỉ được coi là hoàn thành khi: **(1)** build đư
 Mỗi thành viên **không cần chờ người khác** để viết thuật toán. Điều cả nhóm phải thống nhất từ đầu không phải là code, mà là **hợp đồng kỹ thuật**: định nghĩa file trùng, hành vi xử lý lỗi, CLI, JSON output, dataset và phép đo hiệu năng.
 
 Khi cần thay đổi contract, cập nhật phiên bản tài liệu và thống nhất với cả nhóm **trước khi** thay đổi code đang triển khai.
+
+## 11. Tái lập toàn bộ phiên bản hiện tại
+
+Cả bốn executable đã có thuật toán độc lập. Xem [báo cáo hoàn thiện](docs/completion_report.md),
+[byte comparison](methods/byte_compare/README.md), [full hashing](methods/full_hash/README.md),
+[multi-stage](methods/multi_stage/note.md) và [chunk-based](methods/chunk_based/README.md).
+Các checklist/dòng dự kiến phía trên là đặc tả ban đầu; xem báo cáo và log cho
+trạng thái thực thi hiện tại.
+
+```bash
+cmake -S . -B build-all -DCMAKE_BUILD_TYPE=Release
+cmake --build build-all -j 4
+ctest --test-dir build-all --output-on-failure
+python3 tools/validate_all.py --output results/comparison/validation_new --ubsan --benchmark --repeats 7
+```
+
+Chạy trong Linux/Ubuntu WSL. Các script correctness/benchmark chung nhận
+`--exe METHOD=/absolute/path/to/executable` lặp lại cho từng phương pháp;
+không phụ thuộc cấu trúc nội bộ của executable. Output validation phải mới.

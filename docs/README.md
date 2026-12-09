@@ -9,15 +9,11 @@ README gốc là đặc tả Contract v1.0. Khung repo đã có:
 
 ## Trạng thái hiện tại
 
-`multi_stage` đã triển khai phát hiện file trùng, OpenMP, CLI/JSON và có bộ
-kiểm thử/công cụ thực nghiệm riêng. Xem [hướng dẫn multi_stage](../methods/multi_stage/note.md).
-
-Ba phương pháp còn lại chỉ hỗ trợ --help; lời gọi khác báo chưa triển khai
-trên stderr và trả exit code 1. `tools/generate_dataset.py` đã hoàn chỉnh,
-sinh và kiểm tra bộ dữ liệu dùng chung tại `datasets/common/`. Xem
-[hướng dẫn dataset](../datasets/README.md). Hai script tools/test_correctness.py
-và tools/benchmark.py vẫn là khung. Benchmark riêng của multi_stage nằm trong
-methods/multi_stage/tools/experiment.py và dùng chức năng dataset chung.
+Cả bốn phương pháp đã có thuật toán thực thi độc lập. `tools/test_correctness.py`
+và `tools/benchmark.py` kiểm chứng chung theo Contract v1.0. Xem
+[báo cáo hoàn thiện](completion_report.md) và README của từng phương pháp.
+`tools/validate_all.py` chạy build, correctness, UBSan và benchmark trong cùng
+phiên Linux, ưu tiên dataset chung có sẵn hoặc sinh dataset tạm bằng script chung.
 
 ## Build
 
@@ -53,11 +49,12 @@ OpenSSL cũng hỗ trợ biến OPENSSL_ROOT_DIR.
 
 ## Công việc tiếp theo
 
-Mỗi thành viên phát triển thuật toán trong thư mục phương pháp của mình,
-triển khai CLI/JSON và OpenMP theo mục 3 README gốc. Ghi tài liệu thiết kế
-của từng phương pháp tại docs/<method>.md khi có triển khai thực tế.
+Tái lập toàn bộ kiểm chứng trong Linux/Ubuntu WSL, từ gốc repo:
 
-Hoàn thiện các script trong tools trước khi dùng để xác nhận correctness
-hoặc công bố benchmark. Báo cáo cần lưu thông số dataset, máy đo, compiler,
-cấu hình build, số luồng và quy trình warm-cache.
+```bash
+python3 tools/validate_all.py --output results/comparison/validation_new --ubsan --benchmark --repeats 7
+```
+
+Output phải là thư mục mới. Xem báo cáo về giới hạn kiểm chứng, cấu hình máy,
+dataset và phương pháp đo; không coi benchmark WSL là kết luận cho mọi ổ đĩa.
 
